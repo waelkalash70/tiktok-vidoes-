@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 124px; width: 650px; top: 1010px; height: 236px; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+    .t { display: inline-block; font-family: "Nunito"; font-weight: 900; font-size: 58px; line-height: 1.12; color: #fff;
+      -webkit-text-stroke: 7px #000; paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.8); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap0" class="cap clip" data-start="0.41" data-duration="4.0" data-track-index="0"><span id="capt0" class="t">Okay… nur kurz runter. Und dann wieder hoch.</span></div>
+    <div id="cap1" class="cap clip" data-start="4.41" data-duration="2.83" data-track-index="0"><span id="capt1" class="t">Regel eins… drück KEINEN Knopf?</span></div>
+    <div id="cap2" class="cap clip" data-start="7.21" data-duration="1.79" data-track-index="0"><span id="capt2" class="t">Hä? Wie soll ich dann—</span></div>
+    <div id="cap3" class="cap clip" data-start="8.97" data-duration="2.88" data-track-index="0"><span id="capt3" class="t">Moment. Die Tür geht von allein zu.</span></div>
+    <div id="cap4" class="cap clip" data-start="11.86" data-duration="2.5" data-track-index="0"><span id="capt4" class="t">Minus eins? Wir haben gar keinen Keller…</span></div>
+    <div id="cap5" class="cap clip" data-start="14.33" data-duration="3.07" data-track-index="0"><span id="capt5" class="t">1.000 €?! Für… nichts?</span></div>
+    <div id="cap6" class="cap clip" data-start="17.37" data-duration="1.31" data-track-index="0"><span id="capt6" class="t">Minus drei.</span></div>
+    <div id="cap7" class="cap clip" data-start="18.65" data-duration="2.56" data-track-index="0"><span id="capt7" class="t">Regel zwei. Egal was du hörst…</span></div>
+    <div id="cap8" class="cap clip" data-start="21.18" data-duration="1.5" data-track-index="0"><span id="capt8" class="t">…dreh dich NICHT um.</span></div>
+    <div id="cap9" class="cap clip" data-start="22.65" data-duration="1.84" data-track-index="0"><span id="capt9" class="t">…da atmet jemand.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      [[0, 0.41000000000000003], [1, 4.41], [2, 7.21], [3, 8.969999999999999], [4, 11.86], [5, 14.33], [6, 17.37], [7, 18.65], [8, 21.18], [9, 22.65]].forEach(([i, t]) => tl.fromTo("#capt" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12 }, t));
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,12 @@
+{"lead": 0.30, "sentences": [
+ {"id":"s1","text":"Okay… nur kurz runter. Und dann wieder hoch.","start":0.16,"end":3.76},
+ {"id":"s2","text":"Regel eins… drück KEINEN Knopf?","start":4.16,"end":6.76},
+ {"id":"s3","text":"Hä? Wie soll ich dann—","start":6.96,"end":8.36},
+ {"id":"s4","text":"Moment. Die Tür geht von allein zu.","start":8.72,"end":11.2},
+ {"id":"s5","text":"Minus eins? Wir haben gar keinen Keller…","start":11.61,"end":14.01},
+ {"id":"s6","text":"1.000 €?! Für… nichts?","start":14.08,"end":17.05},
+ {"id":"s7","text":"Minus drei.","start":17.12,"end":18.08},
+ {"id":"s8","text":"Regel zwei. Egal was du hörst…","start":18.4,"end":20.9},
+ {"id":"s9","text":"…dreh dich NICHT um.","start":20.93,"end":22.12},
+ {"id":"s10","text":"…da atmet jemand.","start":22.4,"end":23.84}
+]}

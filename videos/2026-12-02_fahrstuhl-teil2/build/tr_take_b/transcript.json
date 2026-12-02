@@ -1,0 +1,308 @@
+[
+  {
+    "text": "Okay,",
+    "start": 0.14,
+    "end": 0.71,
+    "id": "w0"
+  },
+  {
+    "text": "nur",
+    "start": 0.71,
+    "end": 0.83,
+    "id": "w1"
+  },
+  {
+    "text": "kurz",
+    "start": 1.08,
+    "end": 1.55,
+    "id": "w2"
+  },
+  {
+    "text": "runter",
+    "start": 1.55,
+    "end": 2.04,
+    "id": "w3"
+  },
+  {
+    "text": "und",
+    "start": 2.21,
+    "end": 2.51,
+    "id": "w4"
+  },
+  {
+    "text": "dann",
+    "start": 2.65,
+    "end": 2.82,
+    "id": "w5"
+  },
+  {
+    "text": "wieder",
+    "start": 2.82,
+    "end": 3.28,
+    "id": "w6"
+  },
+  {
+    "text": "hoch.",
+    "start": 3.28,
+    "end": 3.65,
+    "id": "w7"
+  },
+  {
+    "text": "Regel",
+    "start": 3.86,
+    "end": 4.23,
+    "id": "w8"
+  },
+  {
+    "text": "1,",
+    "start": 4.23,
+    "end": 4.64,
+    "id": "w9"
+  },
+  {
+    "text": "drückt",
+    "start": 4.8,
+    "end": 5.35,
+    "id": "w10"
+  },
+  {
+    "text": "keinen",
+    "start": 5.35,
+    "end": 5.76,
+    "id": "w11"
+  },
+  {
+    "text": "Knopf.",
+    "start": 5.93,
+    "end": 6.58,
+    "id": "w12"
+  },
+  {
+    "text": "Hä?",
+    "start": 6.72,
+    "end": 7.33,
+    "id": "w13"
+  },
+  {
+    "text": "Wie",
+    "start": 7.66,
+    "end": 7.68,
+    "id": "w14"
+  },
+  {
+    "text": "soll",
+    "start": 7.68,
+    "end": 7.81,
+    "id": "w15"
+  },
+  {
+    "text": "ich",
+    "start": 7.81,
+    "end": 7.91,
+    "id": "w16"
+  },
+  {
+    "text": "dann...",
+    "start": 7.91,
+    "end": 8.36,
+    "id": "w17"
+  },
+  {
+    "text": "Moment,",
+    "start": 8.36,
+    "end": 9.24,
+    "id": "w18"
+  },
+  {
+    "text": "die",
+    "start": 9.26,
+    "end": 9.45,
+    "id": "w19"
+  },
+  {
+    "text": "Tür",
+    "start": 9.45,
+    "end": 9.66,
+    "id": "w20"
+  },
+  {
+    "text": "geht",
+    "start": 9.66,
+    "end": 9.88,
+    "id": "w21"
+  },
+  {
+    "text": "von",
+    "start": 9.88,
+    "end": 10.13,
+    "id": "w22"
+  },
+  {
+    "text": "allein",
+    "start": 10.13,
+    "end": 10.23,
+    "id": "w23"
+  },
+  {
+    "text": "zu.",
+    "start": 10.6,
+    "end": 10.95,
+    "id": "w24"
+  },
+  {
+    "text": "Minus",
+    "start": 11.1,
+    "end": 11.34,
+    "id": "w25"
+  },
+  {
+    "text": "1,",
+    "start": 11.34,
+    "end": 11.72,
+    "id": "w26"
+  },
+  {
+    "text": "wir",
+    "start": 11.72,
+    "end": 11.88,
+    "id": "w27"
+  },
+  {
+    "text": "haben",
+    "start": 12.04,
+    "end": 12.33,
+    "id": "w28"
+  },
+  {
+    "text": "gar",
+    "start": 12.34,
+    "end": 12.57,
+    "id": "w29"
+  },
+  {
+    "text": "keinen",
+    "start": 12.57,
+    "end": 13,
+    "id": "w30"
+  },
+  {
+    "text": "Keller.",
+    "start": 13,
+    "end": 13.78,
+    "id": "w31"
+  },
+  {
+    "text": "1.000",
+    "start": 13.92,
+    "end": 15.3,
+    "id": "w32"
+  },
+  {
+    "text": "Euro",
+    "start": 15.3,
+    "end": 15.71,
+    "id": "w33"
+  },
+  {
+    "text": "für",
+    "start": 15.71,
+    "end": 15.83,
+    "id": "w34"
+  },
+  {
+    "text": "nichts?",
+    "start": 16.43,
+    "end": 16.96,
+    "id": "w35"
+  },
+  {
+    "text": "Minus",
+    "start": 17.1,
+    "end": 17.68,
+    "id": "w36"
+  },
+  {
+    "text": "3.",
+    "start": 18.04,
+    "end": 18.24,
+    "id": "w37"
+  },
+  {
+    "text": "Regel",
+    "start": 18.38,
+    "end": 18.78,
+    "id": "w38"
+  },
+  {
+    "text": "2,",
+    "start": 18.78,
+    "end": 19.31,
+    "id": "w39"
+  },
+  {
+    "text": "egal",
+    "start": 19.32,
+    "end": 19.74,
+    "id": "w40"
+  },
+  {
+    "text": "was",
+    "start": 19.74,
+    "end": 20.06,
+    "id": "w41"
+  },
+  {
+    "text": "du",
+    "start": 20.06,
+    "end": 20.27,
+    "id": "w42"
+  },
+  {
+    "text": "hörst,",
+    "start": 20.27,
+    "end": 21.08,
+    "id": "w43"
+  },
+  {
+    "text": "dreh",
+    "start": 21.08,
+    "end": 21.4,
+    "id": "w44"
+  },
+  {
+    "text": "dich",
+    "start": 21.4,
+    "end": 21.7,
+    "id": "w45"
+  },
+  {
+    "text": "nicht",
+    "start": 21.7,
+    "end": 21.89,
+    "id": "w46"
+  },
+  {
+    "text": "um.",
+    "start": 22.26,
+    "end": 22.56,
+    "id": "w47"
+  },
+  {
+    "text": "Da",
+    "start": 22.7,
+    "end": 22.74,
+    "id": "w48"
+  },
+  {
+    "text": "atmet",
+    "start": 22.74,
+    "end": 23.19,
+    "id": "w49"
+  },
+  {
+    "text": "jemand.",
+    "start": 23.19,
+    "end": 24.06,
+    "id": "w50"
+  }
+]

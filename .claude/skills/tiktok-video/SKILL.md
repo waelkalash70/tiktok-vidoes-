@@ -165,6 +165,25 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
   Sprecherfarben bei Untertiteln, 15–20 s pro Teil, Serien-Nummerierung. Geld-Twist der User-Serie beibehalten
   (z. B. Kontostand steigt pro befolgter Regel) – das ist unser Alleinstellungsmerkmal.
 
+### 1.7g STORY-PIPELINE „Fahrstuhl-Deal“ (ab Teil 2, 2026-12-02) – Vorlage `videos/2026-12-02_fahrstuhl-teil2/`
+- **Stimme selbst erzeugen (User hat ElevenLabs Starter, 30k Credits/Monat):** MCP `creative_generate_speech`,
+  Modell `eleven_v4`, Stimme **„Kevin“ `Tdw3mwY0G0cBmz5tx5Nn`** (jung, kann flüstern), Tags wie `[tired]`, `[nervous]`,
+  `[whispers]`, `[trembling voice]`. Ein Lauf = 2 Varianten (~395 Credits je 24-s-Text). Antwort enthält
+  **exakte Wort-Zeitstempel** → kein Whisper nötig. Beste Variante per Whisper auf Aussprache prüfen (Take B sagte „drückt“).
+  Download: `content_url` per curl, `adelay=300|300,loudnorm=I=-15` → `assets/voice.wav`, Satzzeiten in
+  `build/sentences_story.json` (+ lead 0,3 s).
+- **Build:** `tools/build_story.py` (Beats aus Satzstarts, Satz-Untertitel, Regel-Overlays, Kontostand, Endkarte „TEIL N“),
+  3D-Szene `tools/story.tpl.html` (Fahrstuhlkabine, Türen, Stockwerksanzeige, flackerndes Licht, POV-Arme + Handy mit
+  Chat-Canvas im Teil-1-Stil, Bank-Push, Filmkorn/Vignette/Entsättigung per ShaderPass).
+- **SFX selbst synthetisiert** (ffmpeg lavfi, `assets/sfx_story/`): Brummen, Ding, Vibration, Atmen, Türen, Drone.
+- **Lessons Story:** Licht direkt am Handy überstrahlt die Arme → Screen-Light ≤ 0,05; Handy „unten“ = pov.y −0,62;
+  Handy-Skalierung 0,82 bei z −0,62; Regeln oben links (x ≥ 124, ≤ 400 px breit), Kontostand oben rechts (right 192);
+  Endkarte ≥ 2 s halten; Konstanten vor Nutzung definieren (DW-Fehler → buildReady hing 170 s).
+- **Serien-Story-Bibel:** Teil 1 (User): 23:47, Unbekannte Nummer, „Willst du 10.000 €?“, „Keine Fragen. Nur ein Spiel.“,
+  „Steig in den Fahrstuhl. JETZT.“ Teil 2: Regel 1 „Drück KEINEN Knopf“ → Tür schließt allein, fährt in nicht
+  existierenden Keller (−1…−3), +1.000 € „Regel 1 bestanden“ (Kontostand 1.000 €), Regel 2 „Egal was du hörst. Dreh
+  dich NICHT um.“, Atmen hinter ihm → Cliffhanger. Offene Fäden für Teil 3: Wer atmet? Was ist auf −3? Restliche 9.000 €.
+
 ### 1.7c Zielgruppe junge Leute / „schnell reich“ (User-Wunsch 2026-11-26)
 - User will Geld-Themen mit **viel Dopamin** für junge Zuschauer, die schnell reich werden wollen.
 - Umsetzung: Dopamin im **Bild und Tempo** (explodierende Zahlen, rasende Zähler, Gold-Explosionen, Fake-out-Re-Hooks),

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./assets/lib/three/three.module.js", "three/addons/": "./assets/lib/three/addons/" } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05060a; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Nunito"; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.24" data-width="1080" data-height="1920">
+      <canvas id="world" class="clip" data-start="0" data-duration="27.24" data-track-index="0" width="1080" height="1920"></canvas>
+      <div id="hud" data-composition-id="hud" data-composition-src="compositions/hud.html" data-start="0" data-duration="27.24"
+           data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="27.24"
+           data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="27.24" data-track-index="3"></audio>
+      <audio id="sfx0" src="assets/sfx_story/hum.wav" data-start="0" data-duration="24.64" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx1" src="assets/sfx_story/vibrate.wav" data-start="3.51" data-duration="0.9" data-volume="0.7" data-track-index="5"></audio>
+      <audio id="sfx2" src="assets/sfx_story/vibrate.wav" data-start="13.43" data-duration="0.9" data-volume="0.7" data-track-index="5"></audio>
+      <audio id="sfx3" src="assets/sfx_story/vibrate.wav" data-start="17.75" data-duration="0.9" data-volume="0.7" data-track-index="5"></audio>
+      <audio id="sfx4" src="assets/sfx_story/doors.wav" data-start="8.92" data-duration="1.2" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="sfx5" src="assets/sfx_story/ding.wav" data-start="17.92" data-duration="1.6" data-volume="0.35" data-track-index="6"></audio>
+      <audio id="sfx6" src="assets/sfx_story/drone.wav" data-start="17.22" data-duration="3.0" data-volume="0.6" data-track-index="7"></audio>
+      <audio id="sfx7" src="assets/sfx_story/breath.wav" data-start="22.45" data-duration="1.6" data-volume="0.9" data-track-index="6"></audio>
+      <audio id="sfx8" src="assets/sfx_story/breath.wav" data-start="23.95" data-duration="1.6" data-volume="0.75" data-track-index="7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: 27.24, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      import * as THREE from "three";
+      import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+      import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+      import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+      import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+      import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      let resolveReady; window.__hf.buildReady.world = new Promise((r) => (resolveReady = r));
+      let ready = false, lastT = 0;
+      window.addEventListener("hf-seek", (e) => { lastT = e.detail.time; if (ready) render(lastT); });
+      await Promise.all([document.fonts.load("800 40px Nunito"), document.fonts.load("900 40px Nunito"), document.fonts.load("700 30px Inter")]);
+
+      const B = {"regel1": 4.46, "tuer": 8.92, "minus1": 11.91, "geld": 14.38, "minus3": 17.42, "regel2": 18.7, "atmen": 22.7, "ende": 24.34, "fahrt": 10.52, "minus2": 16.5, "stopp": 17.92, "T": 27.24};
+      const W = 1080, H = 1920;
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const seg = (t, a, b) => clamp((t - a) / (b - a));
+      const sm = (x) => x * x * (3 - 2 * x);
+      const eout = (x) => 1 - Math.pow(1 - x, 3);
+      const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const lerp = (a, b, x) => a + (b - a) * x;
+      const hash = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+      const noise1 = (x) => { const i = Math.floor(x), f = x - i; return lerp(hash(i), hash(i + 1), f * f * (3 - 2 * f)); };
+
+      // ---------- Renderer ----------
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("world"), antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
+      const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05060a);
+      const camera = new THREE.PerspectiveCamera(62, W / H, 0.02, 50); scene.add(camera);
+
+      // ---------- Fahrstuhl-Kabine ----------
+      const CW = 2.0, CH = 2.6, CD = 2.2;
+      function metalTex(base, streak) {
+        const c = document.createElement("canvas"); c.width = 256; c.height = 512; const x = c.getContext("2d");
+        x.fillStyle = base; x.fillRect(0, 0, 256, 512);
+        for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(${streak},${0.03 + hash(i) * 0.06})`; x.fillRect(hash(i * 3.1) * 256, hash(i * 7.7) * 512, 1, 20 + hash(i * 1.3) * 80); }
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+      }
+      const wallMat = new THREE.MeshStandardMaterial({ map: metalTex("#59606b", "255,255,255"), metalness: 0.55, roughness: 0.42 });
+      const floorMat = new THREE.MeshStandardMaterial({ color: 0x1b1c20, roughness: 0.8, metalness: 0.2 });
+      const box = new THREE.Group(); scene.add(box);
+      const plane = (w, h, mat, pos, rot) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(...pos); m.rotation.set(...rot); box.add(m); return m; };
+      plane(CD, CH, wallMat, [-CW / 2, CH / 2, 0], [0, Math.PI / 2, 0]);
+      plane(CD, CH, wallMat, [CW / 2, CH / 2, 0], [0, -Math.PI / 2, 0]);
+      plane(CW, CH, wallMat, [0, CH / 2, CD / 2], [0, Math.PI, 0]);
+      plane(CW, CD, floorMat, [0, 0, 0], [-Math.PI / 2, 0, 0]);
+      plane(CW, CD, new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.7 }), [0, CH, 0], [Math.PI / 2, 0, 0]);
+      // Handlauf
+      const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, CD * 0.9, 12), new THREE.MeshStandardMaterial({ color: 0xbfc4cc, metalness: 0.9, roughness: 0.25 }));
+      rail.rotation.x = Math.PI / 2; rail.position.set(-CW / 2 + 0.06, 0.95, 0); box.add(rail);
+      // Türrahmen + Türflügel (vorne, z = -CD/2)
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x3a3f47, metalness: 0.6, roughness: 0.4 });
+      const fz = -CD / 2;
+      const DW = 0.44, DH = 2.1;
+      for (const sgn of [-1, 1]) { const w = CW / 2 - DW; const m = new THREE.Mesh(new THREE.BoxGeometry(w, CH, 0.06), frameMat); m.position.set(sgn * (DW + w / 2), CH / 2, fz - 0.03); box.add(m); }
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(CW, CH - DH, 0.06), frameMat); lintel.position.set(0, DH + (CH - DH) / 2, fz - 0.03); box.add(lintel);
+      const doorMat = new THREE.MeshStandardMaterial({ map: metalTex("#6b727d", "255,255,255"), metalness: 0.65, roughness: 0.35 });
+      const doorL = new THREE.Mesh(new THREE.BoxGeometry(DW, DH, 0.04), doorMat), doorR = doorL.clone();
+      doorL.position.set(-DW / 2, DH / 2, fz + 0.005); doorR.position.set(DW / 2, DH / 2, fz + 0.005); box.add(doorL, doorR);
+      // Flur draußen (dunkel, grünliches Licht wie in Teil 1)
+      const hall = new THREE.Group(); hall.position.set(0, 0, fz - 1.6); scene.add(hall);
+      const hallMat = new THREE.MeshStandardMaterial({ color: 0x3a3a2e, roughness: 0.9 });
+      const hp = (w, h, pos, rot) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), hallMat); m.position.set(...pos); m.rotation.set(...rot); hall.add(m); };
+      hp(3, 2.6, [0, 1.3, -1.4], [0, 0, 0]); hp(3, 3, [0, 0, 0], [-Math.PI / 2, 0, 0]); hp(3, 2.6, [-1.5, 1.3, 0], [0, Math.PI / 2, 0]); hp(3, 2.6, [1.5, 1.3, 0], [0, -Math.PI / 2, 0]);
+      const hallLight = new THREE.PointLight(0xc8d2a0, 0.7, 5, 2); hallLight.position.set(0, 2.4, 0); hall.add(hallLight);
+      // Stockwerksanzeige über der Tür
+      const disp = document.createElement("canvas"); disp.width = 256; disp.height = 128; const dctx = disp.getContext("2d");
+      const dispTex = new THREE.CanvasTexture(disp); dispTex.colorSpace = THREE.SRGBColorSpace;
+      const dispMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.21), new THREE.MeshBasicMaterial({ map: dispTex, toneMapped: false }));
+      dispMesh.position.set(0, DH + 0.24, fz + 0.005); box.add(dispMesh);
+      let lastFloor = null;
+      function drawFloor(txt, arrow) {
+        if (lastFloor === txt + arrow) return; lastFloor = txt + arrow;
+        dctx.fillStyle = "#0a0505"; dctx.fillRect(0, 0, 256, 128);
+        dctx.font = "900 92px Inter"; dctx.textAlign = "center"; dctx.textBaseline = "middle";
+        dctx.fillStyle = "#ff3a2a"; dctx.shadowColor = "#ff2a1a"; dctx.shadowBlur = 18; dctx.fillText(txt, 150, 70);
+        if (arrow) { dctx.font = "900 60px Inter"; dctx.fillText("▼", 44, 66); }
+        dispTex.needsUpdate = true;
+      }
+      // Tastenfeld rechts
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.6), new THREE.MeshStandardMaterial({ color: 0x2b2f36, metalness: 0.7, roughness: 0.3 }));
+      panel.position.set(CW / 2 - 0.005, 1.25, -0.55); panel.rotation.y = -Math.PI / 2; box.add(panel);
+      for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.CircleGeometry(0.03, 20), new THREE.MeshBasicMaterial({ color: i === 2 ? 0xfff2b0 : 0x9aa0a8 })); b.position.set(CW / 2 - 0.01, 1.45 - i * 0.08, -0.55); b.rotation.y = -Math.PI / 2; box.add(b); }
+      // Deckenlicht (flackert)
+      const lamp = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.6), new THREE.MeshBasicMaterial({ color: 0xfff3d6, toneMapped: false }));
+      lamp.rotation.x = Math.PI / 2; lamp.position.set(0, CH - 0.005, 0); box.add(lamp);
+      const ceil = new THREE.PointLight(0xfff0d0, 5, 6, 2); ceil.position.set(0, CH - 0.15, 0); scene.add(ceil);
+      scene.add(new THREE.AmbientLight(0x3a4258, 1.4));
+
+      // ---------- POV: Arme + Handy (an der Kamera) ----------
+      const pov = new THREE.Group(); camera.add(pov);
+      const skin = new THREE.MeshStandardMaterial({ color: 0xa88f80, roughness: 1.0 });
+      const armGeo = new THREE.BoxGeometry(0.07, 0.46, 0.07);
+      const armL = new THREE.Mesh(armGeo, skin), armR = new THREE.Mesh(armGeo, skin);
+      armL.position.set(-0.108, -0.17, -0.6); armR.position.set(0.108, -0.17, -0.6); armL.rotation.z = -0.06; armR.rotation.z = 0.06; pov.add(armL, armR);
+      const phone = new THREE.Group(); phone.position.set(0, 0.075, -0.62); phone.scale.setScalar(0.82); pov.add(phone);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.205, 0.41, 0.014), new THREE.MeshStandardMaterial({ color: 0x0d0e12, metalness: 0.4, roughness: 0.4 })); phone.add(body);
+      const scr = document.createElement("canvas"); scr.width = 600; scr.height = 1200; const sx = scr.getContext("2d");
+      const scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace; scrTex.anisotropy = 8;
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.19, 0.38), new THREE.MeshBasicMaterial({ map: scrTex, toneMapped: false })); screen.position.z = 0.0075; phone.add(screen);
+      const screenGlow = new THREE.PointLight(0x9fb0ff, 0.0, 1.2, 2); screenGlow.position.set(0, 0, 0.1); phone.add(screenGlow);
+
+      // Chat-Bildschirm (gleicher Stil wie Teil 1)
+      function rr(x, y, w, h, r, fill) { sx.beginPath(); sx.roundRect(x, y, w, h, r); sx.fillStyle = fill; sx.fill(); }
+      function bubble(y, lines, red, appear) {
+        if (appear <= 0) return y;
+        sx.font = "800 40px Inter"; const w = Math.max(...lines.map((l) => sx.measureText(l).width)) + 44, h = lines.length * 50 + 26;
+        sx.globalAlpha = Math.min(1, appear * 1.5); const s = 0.85 + 0.15 * eout(Math.min(1, appear));
+        sx.save(); sx.translate(40, y); sx.scale(s, s);
+        rr(0, 0, w, h, 22, red ? "#c8222a" : "#3a3c43");
+        sx.fillStyle = "#f2f2f4"; lines.forEach((l, i) => sx.fillText(l, 22, 52 + i * 50));
+        sx.restore(); sx.globalAlpha = 1; return y + h * s + 18;
+      }
+      function drawScreen(t) {
+        sx.fillStyle = "#121318"; sx.fillRect(0, 0, 600, 1200);
+        sx.font = "800 34px Inter"; sx.fillStyle = "#e8e8ea"; sx.fillText(t < B.minus1 ? "23:49" : "23:50", 40, 70);
+        sx.beginPath(); sx.arc(70, 160, 34, 0, 7); sx.fillStyle = "#3a3c43"; sx.fill();
+        sx.font = "900 40px Inter"; sx.fillStyle = "#e8e8ea"; sx.textAlign = "center"; sx.fillText("?", 70, 174); sx.textAlign = "left";
+        sx.font = "800 34px Inter"; sx.fillText("Unbekannte Nummer", 122, 152); sx.font = "700 24px Inter"; sx.fillStyle = "#5fd46a"; sx.fillText("online", 122, 186);
+        let y = 240;
+        y = bubble(y, ["Willst du 10.000 €?"], false, 1);
+        y = bubble(y, ["Keine Fragen.", "Nur ein Spiel."], false, 1);
+        y = bubble(y, ["Steig in den Fahrstuhl.", "JETZT."], true, 1);
+        y = bubble(y, ["REGEL 1:", "Drück KEINEN Knopf."], false, seg(t, B.regel1 - 0.25, B.regel1 + 0.15));
+        y = bubble(y, ["Regel 1 bestanden.", "+1.000 €"], false, seg(t, B.geld - 0.25, B.geld + 0.15));
+        y = bubble(y, ["REGEL 2:", "Egal was du hörst.", "Dreh dich NICHT um."], true, seg(t, B.regel2 - 0.25, B.regel2 + 0.15));
+        // Tipp-Anzeige „…“ vor neuen Nachrichten
+        const typing = [B.regel1, B.geld, B.regel2].some((k) => t > k - 1.0 && t < k - 0.25);
+        if (typing) { rr(40, y, 110, 60, 22, "#3a3c43"); for (let i = 0; i < 3; i++) { sx.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(t * 6 + i)); sx.beginPath(); sx.arc(72 + i * 24, y + 30, 8, 0, 7); sx.fillStyle = "#e8e8ea"; sx.fill(); } sx.globalAlpha = 1; }
+        sx.font = "700 26px Inter"; sx.fillStyle = "#5a5c63"; sx.fillText("Nachricht", 56, 1140);
+        // Bank-Push-Benachrichtigung
+        const pa = seg(t, B.geld - 0.1, B.geld + 0.25) * (1 - seg(t, B.geld + 2.4, B.geld + 2.8));
+        if (pa > 0) { const yy = lerp(-140, 24, eout(pa)); rr(20, yy, 560, 120, 26, "rgba(240,240,245,0.96)");
+          sx.fillStyle = "#1a7f3a"; sx.font = "900 30px Inter"; sx.fillText("BANK · jetzt", 46, yy + 46); sx.fillStyle = "#111"; sx.font = "900 36px Inter"; sx.fillText("Eingang: +1.000,00 €", 46, yy + 94); }
+        scrTex.needsUpdate = true;
+      }
+
+      // ---------- Post: Filmkorn + Vignette + Entsättigung ----------
+      const composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
+      composer.addPass(new RenderPass(scene, camera));
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.22, 0.4, 0.9));
+      const grade = new ShaderPass({
+        uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uGrain: { value: 0.11 }, uDark: { value: 0 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uGrain, uDark; varying vec2 vUv;
+          float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime * 37.0) * 43758.5453); }
+          void main(){ vec4 c = texture2D(tDiffuse, vUv);
+            float l = dot(c.rgb, vec3(0.299,0.587,0.114)); c.rgb = mix(vec3(l), c.rgb, 0.62) * vec3(0.92,0.96,1.06);
+            float d = distance(vUv, vec2(0.5)); c.rgb *= smoothstep(0.85, 0.25, d);
+            c.rgb += (h(vUv * 1080.0) - 0.5) * uGrain; c.rgb *= (1.0 - uDark);
+            gl_FragColor = c; }`,
+      });
+      composer.addPass(grade); composer.addPass(new OutputPass());
+
+      // ---------- Zeit → Bild ----------
+      function render(t) {
+        // Stockwerk: 0 bis zur Türschließung, dann −1 … −3
+        let floor = "0", down = false;
+        if (t >= B.fahrt) { const f = Math.floor(lerp(0, 1, seg(t, B.fahrt, B.minus1))); floor = t >= B.minus1 ? "-1" : "0"; down = true; }
+        if (t >= B.minus2) floor = "-2"; if (t >= B.minus3) floor = "-3";
+        drawFloor(floor, down && t < B.stopp);
+        drawScreen(t);
+        // Türen: offen am Anfang, schließen sich von allein
+        const close = eio(seg(t, B.tuer, B.tuer + 1.6));
+        doorL.position.x = lerp(-DW / 2 - DW * 0.98, -DW / 2, close); doorR.position.x = lerp(DW / 2 + DW * 0.98, DW / 2, close);
+        hall.visible = close < 0.999;
+        // Licht: Flackern, stärker unten, aus am Ende
+        const fl = t > B.minus3 - 0.3 ? (noise1(t * 22) > 0.55 ? 0.15 : 1) : (noise1(t * 9) > 0.93 ? 0.4 : 1);
+        const out = seg(t, B.ende - 0.1, B.ende + 0.25);
+        ceil.intensity = 5 * fl * (1 - out); lamp.material.color.setScalar(fl * (1 - out));
+        // Fahrt: leichtes Rütteln
+        const ride = t > B.fahrt && t < B.stopp ? 1 : 0;
+        // POV-Kamera
+        const phoneUp = Math.max(sm(seg(t, B.regel1 - 1.1, B.regel1 - 0.5)) * (1 - sm(seg(t, B.tuer - 0.6, B.tuer))),
+                                 sm(seg(t, B.geld - 1.0, B.geld - 0.4)) * (1 - sm(seg(t, B.minus3 - 0.5, B.minus3))),
+                                 sm(seg(t, B.regel2 - 1.0, B.regel2 - 0.4)));
+        const lookUp = sm(seg(t, B.minus1 - 0.6, B.minus1)) * (1 - sm(seg(t, B.geld - 1.2, B.geld - 0.8))) + sm(seg(t, B.minus3 - 0.4, B.minus3)) * (1 - sm(seg(t, B.regel2 - 1.2, B.regel2 - 0.8)));
+        const shakeA = 0.004 + ride * 0.006 + seg(t, B.atmen - 0.5, B.atmen) * 0.012;
+        const sx1 = (noise1(t * 3.1) - 0.5) * shakeA * 6, sy1 = (noise1(t * 2.7 + 9) - 0.5) * shakeA * 6;
+        camera.position.set(sx1 * 0.3, 1.58 + sy1 * 0.3 + Math.sin(t * 1.3) * 0.004, 0.75 + seg(t, 0, B.tuer) * -0.1);
+        const pitch = lerp(0.02, -0.05, phoneUp) + lookUp * 0.3 + sy1;
+        // Bei „da atmet jemand“: Kopf zuckt minimal nach rechts (dreht sich aber NICHT um)
+        const flinch = sm(seg(t, B.atmen, B.atmen + 0.3)) * 0.12 * (1 - sm(seg(t, B.atmen + 0.9, B.atmen + 1.4)));
+        camera.rotation.set(pitch, flinch + sx1, 0, "YXZ");
+        pov.position.y = lerp(-0.62, -0.03, phoneUp); pov.rotation.x = lerp(0.25, 0.0, phoneUp);
+        screenGlow.intensity = 0.04 * phoneUp;
+        grade.uniforms.uTime.value = Math.floor(t * 24) / 24; grade.uniforms.uDark.value = sm(seg(t, B.ende - 0.05, B.ende + 0.35));
+        composer.render();
+      }
+
+      renderer.compile(scene, camera);
+      ready = true; render(lastT); resolveReady();
+    </script>
+  </body>
+</html>
