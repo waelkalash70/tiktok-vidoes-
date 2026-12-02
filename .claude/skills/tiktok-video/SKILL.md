@@ -187,7 +187,7 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
 
 ### 1.7j PFLICHT-ENDKARTE: Entscheidung mit 2 Optionen (User-Wunsch 2026-12-02, gilt für ALLE Videos)
 - Jedes Video endet mit einer Entscheidungsfrage + genau 2 Optionen, die Zuschauer kommentieren „1“ oder „2“.
-  Layout (build_story.py `ENDE`): „TEIL N“ (96 px) → Frage gelb (60 px) → Box 1 (roter Kreis) / Box 2 (blauer Kreis)
+  Layout (build_story.py `ENDE`): KEIN „TEIL N“-Titel (User 2026-12-02)! Frage gelb (66 px, top 600) → Box 1 (roter Kreis) / Box 2 (blauer Kreis)
   → „Schreib 1 oder 2 in die Kommentare“. Endkarte ≥ 4 s (T = ende + 4,6), Optionen fliegen nacheinander ein.
 - Optionen müssen beide verlockend/riskant sein (kein klares Richtig), zur Story passen und Teil N+1 vorbereiten:
   Die Mehrheit in den Kommentaren entscheidet die Handlung des nächsten Teils → im nächsten Video erwähnen
@@ -481,3 +481,4 @@ plausibel) · 5. Nach Render: ffprobe (1080×1920, Länge), `volumedetect` (mean
 | 2026-12-02 | Story-Test „Fahrstuhl-Deal Teil 2“ (27 s) | „Zu kurz, soll 30–50 s sein; ich wollte nicht, dass du mein Video weitermachst, sondern diese Nische mit einem anderen spannenden Thema“ | Story-Videos 30–50 s (Ziel ~40 s); immer NEUE eigene Prämisse in der POV-Mystery-Nische; nie User-Serien fortsetzen ohne Auftrag; bei Richtungsfragen erst fragen |
 | 2026-12-02 | Story „23:47“ (Konzept) | „Nicht alles verraten, Zuschauer soll den Drang haben weiterzugucken; es soll nicht um Geld gehen“ | Story-Videos: KEIN Geld-Twist, kein Kontostand. Mystery durch Weglassen: Regeln/Andeutungen statt Erklärungen, Bedrohung nur halb zeigen (Silhouette, Glanz), nie die Auflösung in Teil 1; Zuschauer soll Fragen haben, nicht Antworten. |
 | 2026-12-02 | „23:47 Teil 2“ | „Stell am Ende des Videos immer zwei Fragen, sodass die Zuschauer am Ende entscheiden müssen“ | Neue Pflicht 1.7j: Entscheidungs-Endkarte mit 2 Optionen (1/2 kommentieren); Mehrheit bestimmt nächsten Teil; gilt für alle Videos |
+| 2026-12-02 | „23:47 Teil 2“ Endkarte | „Aber ohne dass da oben Teil 3 steht“ | Endkarte nur Frage + 2 Optionen + „Schreib 1 oder 2“, kein „TEIL N“ |
