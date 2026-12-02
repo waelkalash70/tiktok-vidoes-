@@ -196,6 +196,14 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
   Klingeln nach „3…2…1“; REGEL: „Mach die Tür NICHT auf.“; Spion: leerer Flur, hinterste Lampe geht aus;
   „Ich bin nicht vor der Tür.“ → Umdrehen → Gestalt in der Ecke → „…das ist neu.“ → TEIL 2.
   Offene Fäden: Wer schreibt? Was passierte beim Öffnen? Wer steht im Zimmer? Warum 23:47? NIE alles auflösen.
+- **Story-Bibel Teil 2** (`videos/2026-12-04_2347-teil2/`, 37 s, 294 Credits): „Tag acht“ (8. Strich), er filmt die Ecke –
+  mit bloßem Auge leer, auf dem Display (Nachtmodus, REC) steht die Gestalt; Push „REGEL 2: Sieh mich NICHT an.“;
+  Gestalt verschwindet aus dem Display; Selfie-Kamera → goldene Augen direkt hinter ihm → „…sie ist hinter mir.“ → TEIL 3.
+  Offene Fäden zusätzlich: Was passiert, wenn er sich umdreht? Warum nur durch die Kamera sichtbar? Regel 2 gebrochen → Folgen?
+- **Technik „nur die Kamera sieht es“:** Gestalt + eigene Kopf-Silhouette auf `layers.set(1)`; Hauptkamera sieht nur
+  Ebene 0, `phoneCam.layers.enable(1)` rendert per `WebGLRenderTarget` aufs Display (vorher `pov.visible=false`).
+  Display braucht sichtbaren Rahmen + grüne Nachtsicht-Tönung, sonst verschmilzt das Kamerabild mit dem Raum.
+  Selfie = phoneCam vor dem Gesicht mit Gieren + π; eigener Kopf als schwarze Silhouette (faceless bleibt gewahrt).
 - **Lessons:** Exposure 1,45 + Ambient 2,6 + Punktlicht direkt am Schlüssel-Requisit (Tür), Korn 0,065 – sonst graue
   Suppe. Arme y −0,36 (halten Handy unten, verdecken den Chat nicht), Handy-Skala 0,95, Handy oben pov.y −0,09
   (kollidiert nicht mit Regel-Overlay). Kamera mit Handy ≥ 0,9 m vor Wänden/Türen.
@@ -398,6 +406,8 @@ die Gegenmaßnahme **automatisieren** (Prüfskript, Vorlage, Checkliste) statt s
 | F36 | Synthetisierter Kratz-SFX stumm (−50 dB) | Bandpass schluckt Pegel, nicht nachgemessen | Jede neue SFX-Datei mit `volumedetect` prüfen: max ≥ −15 dB; `audio_clip_silent`-Warnung im check ernst nehmen |
 | F37 | Handy verschwand in der Tür / Arme verdeckten Chat | Kamera 0,62 m vor Tür = Handy-Abstand; Arme zu hoch | Kamera ≥ 0,9 m vor Geometrie wenn Handy oben; Arme unterhalb des Handys |
 | F38 | Goldene Augen unsichtbar | Augen lagen innerhalb der Kapuzen-Kugel | Leuchtende Details immer außerhalb umschließender Meshes platzieren, im Snapshot verifizieren |
+| F39 | Kamerabild auf dem Handy verschmolz mit dem echten Raum | Kein Rahmen, gleiche Farben | Display-Inhalte, die sich von der Realität unterscheiden sollen, immer mit Rahmen + eigener Tönung absetzen |
+| F40 | Kamera-UI (REC) sichtbar, während das Handy unten war; REC-Text abgeschnitten | UI unabhängig von phoneUp; Text zu weit rechts | Overlays an phoneUp koppeln; Canvas-Texte ≥ 40 px vom Rand |
 
 ### 3b. Checkliste vor jeder Abgabe (aus 3a abgeleitet)
 1. `qa_skript.py` ohne FEHLER · 2. Zahlen nachgerechnet/Quelle geprüft · 3. `check --json`: keine Fehler, kein

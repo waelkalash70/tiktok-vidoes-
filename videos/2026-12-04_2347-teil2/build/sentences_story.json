@@ -1,0 +1,47 @@
+{
+ "lead": 0.0,
+ "sentences": [
+  {
+   "id": "s1",
+   "text": "Tag acht.",
+   "start": 0.58,
+   "end": 1.66
+  },
+  {
+   "id": "s2",
+   "text": "Diesmal bin ich vorbereitet.",
+   "start": 2.52,
+   "end": 4.2
+  },
+  {
+   "id": "s3",
+   "text": "Gestern stand jemand in dieser Ecke.",
+   "start": 6.9,
+   "end": 8.78
+  },
+  {
+   "id": "s4",
+   "text": "Also halte ich die Kamera drauf.",
+   "start": 10.5,
+   "end": 12.3
+  },
+  {
+   "id": "s5",
+   "text": "…Auf dem Display steht sie da.",
+   "start": 17.052,
+   "end": 18.86
+  },
+  {
+   "id": "s6",
+   "text": "…Und jetzt ist sie weg.",
+   "start": 24.49,
+   "end": 25.9
+  },
+  {
+   "id": "s7",
+   "text": "…sie ist hinter mir.",
+   "start": 32.07,
+   "end": 33.15
+  }
+ ]
+}
