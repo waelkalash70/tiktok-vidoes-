@@ -148,6 +148,23 @@ Bild: `referenzen/ref5_fahrstuhl_deal_story.jpg`. 15 s, Hochformat, Deutsch, Fik
 - **WICHTIG: Das ist das EIGENE Video des Users** (Datei `fahrstuhl_deal_teil1_lang.mov`) → wir dürfen und sollen
   die Fahrstuhl-Deal-Serie direkt fortsetzen (Teil 2, 3 …) im exakt gleichen Look; Figuren/Prämisse gehören dem User.
 
+### 1.7f Referenz 6: virale POV-Storytime „Bus“ (fremder Kanal, 212K Likes, 2026-12-02)
+Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Teil 2/3 einer Serie).
+- **Prämisse:** „POV: Das ist nicht euer Busfahrer … und eine unbekannte Nummer schreibt dir“ – Bedrohung +
+  geheime Regeln per SMS. Gleiches Grundmuster wie die User-Serie (unbekannte Nummer, Befehle).
+- **Bild:** 2D-Cartoon mit Konturen (flach koloriert), Bus-Innenraum, Fenster mit Landschaft. Ich-Perspektive
+  (Handy in der Hand, Sperrbildschirm 11:42 mit Benachrichtigung).
+- **Schnitt:** sehr schnell, 1–2 s pro Einstellung, Schuss/Gegenschuss zwischen Figuren (Freund, Mädchen,
+  Fremder im Anzug mit Schild „SCHULAMT“), Zoom auf Gesichter bei Schreck.
+- **Ton:** MEHRERE Stimmen/Figuren im Dialog („Wo ist Kalle?“ – „Elias… das ist nicht Kalle.“ – „Ich bin vom
+  Schulamt. Handys in diese Tüte.“). Untertitel = ganze Sätze, Farbe pro Sprecher (weiß / gelb).
+- **Regel-Overlay:** oben großer gelber Titel „REGEL 1“ + weiße Zeile „Gib dein Handy NICHT ab. Sag, der Akku ist leer.“
+  → Zuschauer liest mit, Spannung durch Regelbruch-Gefahr.
+- **Hook:** startet mitten in der Szene mit Frage („Wo ist Kalle?“) – kein Intro. Jeder Teil endet auf offener Frage.
+- **Übernehmen für User-Serie:** Regel-Overlays, mehrere Stimmen, schnelle Schnitte, Start mitten in der Action,
+  Sprecherfarben bei Untertiteln, 15–20 s pro Teil, Serien-Nummerierung. Geld-Twist der User-Serie beibehalten
+  (z. B. Kontostand steigt pro befolgter Regel) – das ist unser Alleinstellungsmerkmal.
+
 ### 1.7c Zielgruppe junge Leute / „schnell reich“ (User-Wunsch 2026-11-26)
 - User will Geld-Themen mit **viel Dopamin** für junge Zuschauer, die schnell reich werden wollen.
 - Umsetzung: Dopamin im **Bild und Tempo** (explodierende Zahlen, rasende Zähler, Gold-Explosionen, Fake-out-Re-Hooks),
