@@ -185,6 +185,14 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
   existierenden Keller (−1…−3), +1.000 € „Regel 1 bestanden“ (Kontostand 1.000 €), Regel 2 „Egal was du hörst. Dreh
   dich NICHT um.“, Atmen hinter ihm → Cliffhanger. Offene Fäden für Teil 3: Wer atmet? Was ist auf −3? Restliche 9.000 €.
 
+### 1.7h Film-Inspiration (User-Wunsch 2026-12-02: „berühmte Filme als Inspiration + eigene Magie“)
+- **Erlaubt:** PRINZIP/Grundidee/Spannungsmuster eines Films (Zeitschleife, tödliches Spiel um Geld, 24 h alles
+  ausgeben, beobachtet werden, Zukunft vorhersagen) – Tropes gehören niemandem.
+- **Nie:** Filmtitel, Namen, Figuren, Dialoge, ikonische Szenen, Logos, Musik oder Nachbau „mit 5 % Änderung“ →
+  Urheberrecht + TikTok-Copyright-Strikes. Verhältnis umdrehen: Inspiration vom Film, Story/Figuren/Bilder 100 % eigen.
+- Ideen-Pool (vorgeschlagen 2026-12-02): „Die 100.000-€-Regel“ (Empfehlung), „23:47“ (Zeitschleife, Konto verdoppelt sich),
+  „Level 1“ (Aufgaben-App), „Live“ (beobachtet, Zuschauerzahl), „Die App weiß es“ (Vorhersagen).
+
 ### 1.7c Zielgruppe junge Leute / „schnell reich“ (User-Wunsch 2026-11-26)
 - User will Geld-Themen mit **viel Dopamin** für junge Zuschauer, die schnell reich werden wollen.
 - Umsetzung: Dopamin im **Bild und Tempo** (explodierende Zahlen, rasende Zähler, Gold-Explosionen, Fake-out-Re-Hooks),
