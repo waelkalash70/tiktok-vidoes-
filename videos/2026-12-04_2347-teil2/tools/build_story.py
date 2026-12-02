@@ -13,7 +13,9 @@ B["dreh"] = r(S["s2"]["end"] + 0.4); B["up1"] = r(S["s3"]["end"] + 0.4); B["figI
 B["regel"] = r(S["s5"]["end"] + 1.1); B["figOut"] = r(B["regel"] + 2.6); B["down"] = r(B["figOut"] + 0.4)
 B["up2"] = r(S["s6"]["end"] + 0.9); B["flip"] = r(B["up2"] + 1.4); B["eyes"] = r(B["flip"] + 1.8)
 B["ende"] = r(S["s7"]["end"] + 0.5)
-T = round(B["ende"] + 3.4, 2)
+T = round(B["ende"] + 4.6, 2)  # Entscheidungs-Endkarte braucht Lesezeit
+# PFLICHT: Endkarte mit Entscheidung (2 Optionen) – Zuschauer kommentieren 1 oder 2
+ENDE = {"teil": "TEIL 3", "frage": "Was soll er tun?", "o1": "Sich umdrehen", "o2": "Zur Tür rennen"}
 B["T"] = T
 BJ = json.dumps(B)
 
@@ -40,13 +42,20 @@ hud = f"""<template>
     .rule {{ position: absolute; left: 124px; width: 400px; top: 296px; text-align: left; }}
     .rule .t {{ font-weight: 900; font-size: 70px; color: #ff3b3b; -webkit-text-stroke: 6px #000; paint-order: stroke fill; line-height: 1; }}
     .rule .s {{ margin-top: 8px; font-weight: 900; font-size: 38px; color: #fff; -webkit-text-stroke: 5px #000; paint-order: stroke fill; line-height: 1.15; }}
-    #ende {{ position: absolute; left: 124px; width: 650px; top: 760px; text-align: center; }}
-    #ende .t {{ font-weight: 900; font-size: 140px; color: #fff; -webkit-text-stroke: 8px #000; paint-order: stroke fill; }}
-    #ende .s {{ font-weight: 800; font-size: 40px; color: #c9c9cf; }}
+    #ende {{ position: absolute; left: 124px; width: 650px; top: 520px; text-align: center; }}
+    #ende .t {{ font-weight: 900; font-size: 96px; color: #fff; line-height: 1; }}
+    #ende .q {{ margin-top: 40px; font-weight: 900; font-size: 60px; color: #ffd400; line-height: 1.1; }}
+    #ende .o {{ display: flex; align-items: center; gap: 26px; margin: 30px auto 0; width: 560px; padding: 22px 30px; border-radius: 26px;
+      background: rgba(255,255,255,0.08); border: 3px solid rgba(255,255,255,0.35); text-align: left; }}
+    #ende .o b {{ flex: none; width: 78px; height: 78px; border-radius: 50%; background: #ff3b3b; color: #fff; font-weight: 900; font-size: 50px;
+      display: flex; align-items: center; justify-content: center; }}
+    #ende .o b.two {{ background: #3b7bff; }}
+    #ende .o span {{ font-weight: 900; font-size: 46px; color: #fff; }}
+    #ende .s {{ margin-top: 38px; font-weight: 800; font-size: 38px; color: #c9c9cf; line-height: 1.25; }}
   </style>
   <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
     <div id="rule1" class="rule clip" data-start="{B['regel']}" data-duration="{round(S['s6']['end'] - B['regel'], 2)}" data-track-index="0"><div class="t">REGEL 2</div><div class="s">Sieh mich<br>NICHT an.</div></div>
-    <div id="ende" class="clip" data-start="{round(B['ende'] + 0.35, 2)}" data-duration="{round(T - B['ende'] - 0.35, 2)}" data-track-index="2"><div class="t">TEIL 3</div><div class="s">folgen, um es<br>nicht zu verpassen</div></div>
+    <div id="ende" class="clip" data-start="{round(B['ende'] + 0.35, 2)}" data-duration="{round(T - B['ende'] - 0.35, 2)}" data-track-index="2"><div class="t">{ENDE['teil']}</div><div class="q">{ENDE['frage']}</div><div class="o o1"><b>1</b><span>{ENDE['o1']}</span></div><div class="o o2"><b class="two">2</b><span>{ENDE['o2']}</span></div><div class="s">Schreib 1 oder 2<br>in die Kommentare</div></div>
   </div>
   <script>
     (function () {{
@@ -55,7 +64,10 @@ hud = f"""<template>
       tl.fromTo("#rule1 .t", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.18, ease: "back.out(3)", transformOrigin: "0% 50%" }}, B.regel);
       tl.fromTo("#rule1 .s", {{ y: 20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.2 }}, B.regel + 0.12);
       tl.fromTo("#ende .t", {{ scale: 0.7, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.4, ease: "power3.out" }}, B.ende + 0.35);
-      tl.fromTo("#ende .s", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, B.ende + 0.7);
+      tl.fromTo("#ende .q", {{ y: 20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.3 }}, B.ende + 0.75);
+      tl.fromTo("#ende .o1", {{ x: -60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, B.ende + 1.1);
+      tl.fromTo("#ende .o2", {{ x: 60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, B.ende + 1.35);
+      tl.fromTo("#ende .s", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, B.ende + 1.7);
       tl.to({{}}, {{ duration: 0.01 }}, {T} - 0.01);
       window.__timelines["hud"] = tl;
     }})();

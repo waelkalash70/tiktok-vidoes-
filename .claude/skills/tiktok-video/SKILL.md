@@ -185,6 +185,15 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
   existierenden Keller (−1…−3), +1.000 € „Regel 1 bestanden“ (Kontostand 1.000 €), Regel 2 „Egal was du hörst. Dreh
   dich NICHT um.“, Atmen hinter ihm → Cliffhanger. Offene Fäden für Teil 3: Wer atmet? Was ist auf −3? Restliche 9.000 €.
 
+### 1.7j PFLICHT-ENDKARTE: Entscheidung mit 2 Optionen (User-Wunsch 2026-12-02, gilt für ALLE Videos)
+- Jedes Video endet mit einer Entscheidungsfrage + genau 2 Optionen, die Zuschauer kommentieren „1“ oder „2“.
+  Layout (build_story.py `ENDE`): „TEIL N“ (96 px) → Frage gelb (60 px) → Box 1 (roter Kreis) / Box 2 (blauer Kreis)
+  → „Schreib 1 oder 2 in die Kommentare“. Endkarte ≥ 4 s (T = ende + 4,6), Optionen fliegen nacheinander ein.
+- Optionen müssen beide verlockend/riskant sein (kein klares Richtig), zur Story passen und Teil N+1 vorbereiten:
+  Die Mehrheit in den Kommentaren entscheidet die Handlung des nächsten Teils → im nächsten Video erwähnen
+  („Ihr habt entschieden: …“). Bei Fakten-Videos analog: „Was würdest du tun? 1 … / 2 …“.
+- Beschreibung/Caption spiegelt die Entscheidung („1 oder 2? 👇“).
+
 ### 1.7i STORY „23:47“ (Zeitschleife, 2026-12-03) – Vorlage `videos/2026-12-03_2347-teil1/` (bevorzugt für neue Storys)
 - **Satzweise Platzierung der Stimme (`tools/cut_voice.py`):** EIN ElevenLabs-Lauf mit allen Sätzen, dann jeden Satz an den
   Wort-Zeitstempeln/Stillen herausschneiden und frei auf die Zeitachse setzen (adelay + amix). So entstehen stumme
@@ -471,3 +480,4 @@ plausibel) · 5. Nach Render: ffprobe (1080×1920, Länge), `volumedetect` (mean
 | 2026-12-02 | Video 6 „Cent-Wette“ | „Diese Idee gefällt mir nicht“ (vermutlich das Thema) + neue Referenz 5 (Story-Serie) | Mathe-Gedankenexperimente zurückstellen; neue Richtung prüfen: fiktive Mystery-Story-Serien mit Geld-Köder (1.7e) |
 | 2026-12-02 | Story-Test „Fahrstuhl-Deal Teil 2“ (27 s) | „Zu kurz, soll 30–50 s sein; ich wollte nicht, dass du mein Video weitermachst, sondern diese Nische mit einem anderen spannenden Thema“ | Story-Videos 30–50 s (Ziel ~40 s); immer NEUE eigene Prämisse in der POV-Mystery-Nische; nie User-Serien fortsetzen ohne Auftrag; bei Richtungsfragen erst fragen |
 | 2026-12-02 | Story „23:47“ (Konzept) | „Nicht alles verraten, Zuschauer soll den Drang haben weiterzugucken; es soll nicht um Geld gehen“ | Story-Videos: KEIN Geld-Twist, kein Kontostand. Mystery durch Weglassen: Regeln/Andeutungen statt Erklärungen, Bedrohung nur halb zeigen (Silhouette, Glanz), nie die Auflösung in Teil 1; Zuschauer soll Fragen haben, nicht Antworten. |
+| 2026-12-02 | „23:47 Teil 2“ | „Stell am Ende des Videos immer zwei Fragen, sodass die Zuschauer am Ende entscheiden müssen“ | Neue Pflicht 1.7j: Entscheidungs-Endkarte mit 2 Optionen (1/2 kommentieren); Mehrheit bestimmt nächsten Teil; gilt für alle Videos |
