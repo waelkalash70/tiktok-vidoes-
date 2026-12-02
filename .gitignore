@@ -6,3 +6,4 @@ videos/*/build/check.json
 videos/*/build/render.log
 videos/*/build/work-*/
 videos/*/build/.*-transaction-*/
+videos/*/build/tr_*/

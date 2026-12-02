@@ -185,6 +185,21 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
   existierenden Keller (−1…−3), +1.000 € „Regel 1 bestanden“ (Kontostand 1.000 €), Regel 2 „Egal was du hörst. Dreh
   dich NICHT um.“, Atmen hinter ihm → Cliffhanger. Offene Fäden für Teil 3: Wer atmet? Was ist auf −3? Restliche 9.000 €.
 
+### 1.7i STORY „23:47“ (Zeitschleife, 2026-12-03) – Vorlage `videos/2026-12-03_2347-teil1/` (bevorzugt für neue Storys)
+- **Satzweise Platzierung der Stimme (`tools/cut_voice.py`):** EIN ElevenLabs-Lauf mit allen Sätzen, dann jeden Satz an den
+  Wort-Zeitstempeln/Stillen herausschneiden und frei auf die Zeitachse setzen (adelay + amix). So entstehen stumme
+  Spannungsstrecken (Wand ansehen, zur Tür gehen, umdrehen) und 40 s Video aus nur 14 s Sprache (~240 Credits).
+- **Szene:** Schlafzimmer (Tür mit Spion + Lichtspalt, Strichliste an der Wand, Fenster mit Mondlicht), Spion-Blick =
+  Fischauge + Kreismaske im ShaderPass (`uPeep`, FOV 100, Tür ausblenden), Flur mit flackernden Lampen.
+  Bedrohung = schwarze Silhouette VOR dem hellen Fenster + 2 goldene Augen-Glanzpunkte, nach Lichtblitz weg.
+- **Story-Bibel Teil 1:** Handy-Uhr steht immer auf 23:47; „Bist du wach?“; 6 Striche + 7. wird gekratzt;
+  Klingeln nach „3…2…1“; REGEL: „Mach die Tür NICHT auf.“; Spion: leerer Flur, hinterste Lampe geht aus;
+  „Ich bin nicht vor der Tür.“ → Umdrehen → Gestalt in der Ecke → „…das ist neu.“ → TEIL 2.
+  Offene Fäden: Wer schreibt? Was passierte beim Öffnen? Wer steht im Zimmer? Warum 23:47? NIE alles auflösen.
+- **Lessons:** Exposure 1,45 + Ambient 2,6 + Punktlicht direkt am Schlüssel-Requisit (Tür), Korn 0,065 – sonst graue
+  Suppe. Arme y −0,36 (halten Handy unten, verdecken den Chat nicht), Handy-Skala 0,95, Handy oben pov.y −0,09
+  (kollidiert nicht mit Regel-Overlay). Kamera mit Handy ≥ 0,9 m vor Wänden/Türen.
+
 ### 1.7h Film-Inspiration (User-Wunsch 2026-12-02: „berühmte Filme als Inspiration + eigene Magie“)
 - **Erlaubt:** PRINZIP/Grundidee/Spannungsmuster eines Films (Zeitschleife, tödliches Spiel um Geld, 24 h alles
   ausgeben, beobachtet werden, Zukunft vorhersagen) – Tropes gehören niemandem.
@@ -379,11 +394,15 @@ die Gegenmaßnahme **automatisieren** (Prüfskript, Vorlage, Checkliste) statt s
 | F32 | Zähler zeigte 5,14 € / 9.454 € statt der gesprochenen 5,12 € / 5.242 € (Cent-Wette) | Zähler interpolierte durchgehend zwischen den Schlüsselzeiten | Zähler-Stützpunkte mit HALTEPHASEN: am `key` den genannten Wert erreichen und bis zum Start des nächsten Satzes HALTEN. Snapshot genau 1 s nach jedem gesprochenen Betrag prüfen. |
 | F33 | ElevenLabs-Aufnahme mit 5 Pausen à ~1,1 s → Video 48 s, „Löcher“ (Cent-Wette) | Modell „multilingual v2“ + Satzzeichen/Zeilenumbrüche erzeugen lange Pausen | Jede User-Aufnahme technisch prüfen (Peak, LUFS, `silencedetect` d=0.7) und Pausen > 0,7 s melden; Empfehlung an User: Modell **eleven v4** (Video 3–5, knackiger). Pausen notfalls per ffmpeg auf ~0,4 s kürzen und neu alignen. |
 | F34 | Story-Render 506 MB (27 s) | Filmkorn ändert jedes Pixel pro Frame → Delivery-Encoder verbraucht riesige Bitrate | Nach dem Render IMMER neu kodieren: `ffmpeg -c:v libx264 -preset slow -crf 21 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -movflags +faststart -af loudnorm=I=-14:TP=-1.5 -c:a aac -b:a 192k` → 46 MB; Ziel −14 LUFS. |
+| F35 | Story-Szene nur graue Suppe, Tür unsichtbar | Dunkle Materialien + Korn 0,11 + wenig Licht | Schlüssel-Requisiten eigenes Licht geben, Korn ≤ 0,07, Kontaktbogen: jedes Requisit muss erkennbar sein |
+| F36 | Synthetisierter Kratz-SFX stumm (−50 dB) | Bandpass schluckt Pegel, nicht nachgemessen | Jede neue SFX-Datei mit `volumedetect` prüfen: max ≥ −15 dB; `audio_clip_silent`-Warnung im check ernst nehmen |
+| F37 | Handy verschwand in der Tür / Arme verdeckten Chat | Kamera 0,62 m vor Tür = Handy-Abstand; Arme zu hoch | Kamera ≥ 0,9 m vor Geometrie wenn Handy oben; Arme unterhalb des Handys |
+| F38 | Goldene Augen unsichtbar | Augen lagen innerhalb der Kapuzen-Kugel | Leuchtende Details immer außerhalb umschließender Meshes platzieren, im Snapshot verifizieren |
 
 ### 3b. Checkliste vor jeder Abgabe (aus 3a abgeleitet)
 1. `qa_skript.py` ohne FEHLER · 2. Zahlen nachgerechnet/Quelle geprüft · 3. `check --json`: keine Fehler, kein
 `outside_safe_zone` · 4. Snapshot-Kontaktbogen an jeder Satzgrenze angesehen (Text lesbar, nichts verdeckt, Zähler
-plausibel) · 5. Nach Render: ffprobe (1080×1920, Länge), `volumedetect` (mean ≈ −15 dB), Kontaktbogen aus dem MP4 ·
+plausibel) · 5. Nach Render: ffprobe (1080×1920, Länge), `volumedetect` (mean ≈ −15 dB), Kontaktbogen aus dem MP4 · 5b. jede neue SFX-Datei per `volumedetect` (F36) ·
 6. `git status` sauber, gepusht · 7. Neue Fehler in 3a eintragen.
 
 ---

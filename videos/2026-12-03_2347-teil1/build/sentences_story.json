@@ -1,0 +1,47 @@
+{
+ "lead": 0.0,
+ "sentences": [
+  {
+   "id": "s1",
+   "text": "Nicht schon wieder.",
+   "start": 0.733,
+   "end": 2.16
+  },
+  {
+   "id": "s2",
+   "text": "Gleiche Uhrzeit. Gleiche Nachricht.",
+   "start": 2.97,
+   "end": 5.93
+  },
+  {
+   "id": "s3",
+   "text": "Gleich klingelt es.",
+   "start": 10.217,
+   "end": 11.47
+  },
+  {
+   "id": "s4",
+   "text": "Drei… zwei… eins.",
+   "start": 11.767,
+   "end": 14.34
+  },
+  {
+   "id": "s5",
+   "text": "Letztes Mal hab ich sie aufgemacht.",
+   "start": 17.96,
+   "end": 19.72
+  },
+  {
+   "id": "s6",
+   "text": "…Niemand da?",
+   "start": 24.924,
+   "end": 25.89
+  },
+  {
+   "id": "s7",
+   "text": "…das ist neu.",
+   "start": 33.976,
+   "end": 34.97
+  }
+ ]
+}
