@@ -145,8 +145,9 @@ Bild: `referenzen/ref5_fahrstuhl_deal_story.jpg`. 15 s, Hochformat, Deutsch, Fik
   jede Nachricht = Mini-Twist, Teil-1-Cliffhanger → Serie, Zuschauer folgen für Teil 2.
 - **Übernehmen:** POV-Handy-Chat, Nachrichten im Takt der Stimme, roter Eskalations-Text, innerer Monolog,
   Cliffhanger-Serien.
-- **WICHTIG: Das ist das EIGENE Video des Users** (Datei `fahrstuhl_deal_teil1_lang.mov`) → wir dürfen und sollen
-  die Fahrstuhl-Deal-Serie direkt fortsetzen (Teil 2, 3 …) im exakt gleichen Look; Figuren/Prämisse gehören dem User.
+- **KORREKTUR (User-Feedback 2026-12-02):** Das ist das eigene Video des Users, aber er will es NICHT fortgesetzt haben.
+  Er will **diese Nische** (POV-Mystery, Handy, unbekannte Nummer, Geld-Köder, Regeln, Cliffhanger) mit **NEUEN, eigenen
+  spannenden Storys/Themen**. Fahrstuhl-Plot nicht weiterführen. Bei Unklarheit über die Richtung: VORHER fragen.
 
 ### 1.7f Referenz 6: virale POV-Storytime „Bus“ (fremder Kanal, 212K Likes, 2026-12-02)
 Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Teil 2/3 einer Serie).
@@ -431,3 +432,4 @@ plausibel) · 5. Nach Render: ffprobe (1080×1920, Länge), `volumedetect` (mean
 | 2026-11-26 | Video 3 „GTA 6“ (gepostet) | „Scheint das beste zu sein, geht etwas viral, Thema sehr interessant – gefällt mir richtig richtig gut“ | GTA-Video = neues Top-Vorbild; Viral-Rezept 1.9 (Trend-Jacking + Zahl pro Sekunde + Live-Zähler + Rekord-Vergleich) bei jeder Themenwahl zuerst anwenden |
 | 2026-11-26 | Video 5 „Black Friday“ | „Dieses Video war auch gut“ + Wunsch: am Anfang etwas Kontroverses sagen/fragen, damit Zuschauer länger dranbleiben | Neue Pflicht-Regel 1.7b: kontroverser Hook mit Formeln + Leitplanken; Provokation am Ende als Kommentar-Frage spiegeln |
 | 2026-12-02 | Video 6 „Cent-Wette“ | „Diese Idee gefällt mir nicht“ (vermutlich das Thema) + neue Referenz 5 (Story-Serie) | Mathe-Gedankenexperimente zurückstellen; neue Richtung prüfen: fiktive Mystery-Story-Serien mit Geld-Köder (1.7e) |
+| 2026-12-02 | Story-Test „Fahrstuhl-Deal Teil 2“ (27 s) | „Zu kurz, soll 30–50 s sein; ich wollte nicht, dass du mein Video weitermachst, sondern diese Nische mit einem anderen spannenden Thema“ | Story-Videos 30–50 s (Ziel ~40 s); immer NEUE eigene Prämisse in der POV-Mystery-Nische; nie User-Serien fortsetzen ohne Auftrag; bei Richtungsfragen erst fragen |
