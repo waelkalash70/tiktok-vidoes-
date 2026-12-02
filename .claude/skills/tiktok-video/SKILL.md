@@ -144,7 +144,9 @@ Bild: `referenzen/ref5_fahrstuhl_deal_story.jpg`. 15 s, Hochformat, Deutsch, Fik
 - **Warum es hält:** Geld-Angebot von Unbekannt (Neugier + Gier), Bedrohungsgefühl („woher weiß der…?“),
   jede Nachricht = Mini-Twist, Teil-1-Cliffhanger → Serie, Zuschauer folgen für Teil 2.
 - **Übernehmen:** POV-Handy-Chat, Nachrichten im Takt der Stimme, roter Eskalations-Text, innerer Monolog,
-  Cliffhanger-Serien. Eigene Story/Prämisse – nicht den Fahrstuhl-Plot kopieren.
+  Cliffhanger-Serien.
+- **WICHTIG: Das ist das EIGENE Video des Users** (Datei `fahrstuhl_deal_teil1_lang.mov`) → wir dürfen und sollen
+  die Fahrstuhl-Deal-Serie direkt fortsetzen (Teil 2, 3 …) im exakt gleichen Look; Figuren/Prämisse gehören dem User.
 
 ### 1.7c Zielgruppe junge Leute / „schnell reich“ (User-Wunsch 2026-11-26)
 - User will Geld-Themen mit **viel Dopamin** für junge Zuschauer, die schnell reich werden wollen.
