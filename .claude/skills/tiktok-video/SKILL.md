@@ -132,6 +132,20 @@ Bild: `referenzen/ref4_never_chase_money_lineart.jpg`. Mindset-Clip, 18 s, Querf
   (3) Zähler-auf-Ziel mit Menschenreihe, (4) Eisberg-/Blaupausen-Metaphern, (5) Mindset-Hooks gegen den Strom.
   Eigene Inhalte/Texte – nicht kopieren.
 
+### 1.7e Referenz 5: „Fahrstuhl-Deal Teil 1“ – STORY-SERIE (vom User gewünscht 2026-12-02, „so etwas Ähnliches“)
+Bild: `referenzen/ref5_fahrstuhl_deal_story.jpg`. 15 s, Hochformat, Deutsch, Fiktion/Mystery mit Geld-Köder.
+- **Format:** Ich-Perspektive (POV) – klotzige Roblox-artige Arme halten ein Handy, dunkles Zimmer, Uhr 23:47.
+  „Unbekannte Nummer“ tippt („…“), dann Nachrichten: „Willst du 10.000 €?“ → „Keine Fragen. Nur ein Spiel.“ →
+  ROTE Nachricht „Steig in den Fahrstuhl. JETZT.“ Danach Schnitt auf geschlossene Fahrstuhltür, Cliffhanger.
+- **Ton:** innerer Monolog, leise/genervt → misstrauisch („Viertel vor zwölf… wer schreibt mir jetzt noch?“,
+  „Sehr witzig.“, „Moment… woher weiß der, dass wir einen Fahrstuhl haben?“, „Okay. Nur kurz gucken.“).
+- **Look:** entsättigt, dunkel, Filmkorn/Rauschen, Vignette, langsame Kamera, Unschärfe-Flimmern; Handy-Chat-UI
+  als Hauptbild. Untertitel = GANZE SÄTZE (weiß, fett, Schatten), nicht Wort für Wort.
+- **Warum es hält:** Geld-Angebot von Unbekannt (Neugier + Gier), Bedrohungsgefühl („woher weiß der…?“),
+  jede Nachricht = Mini-Twist, Teil-1-Cliffhanger → Serie, Zuschauer folgen für Teil 2.
+- **Übernehmen:** POV-Handy-Chat, Nachrichten im Takt der Stimme, roter Eskalations-Text, innerer Monolog,
+  Cliffhanger-Serien. Eigene Story/Prämisse – nicht den Fahrstuhl-Plot kopieren.
+
 ### 1.7c Zielgruppe junge Leute / „schnell reich“ (User-Wunsch 2026-11-26)
 - User will Geld-Themen mit **viel Dopamin** für junge Zuschauer, die schnell reich werden wollen.
 - Umsetzung: Dopamin im **Bild und Tempo** (explodierende Zahlen, rasende Zähler, Gold-Explosionen, Fake-out-Re-Hooks),
@@ -377,3 +391,4 @@ plausibel) · 5. Nach Render: ffprobe (1080×1920, Länge), `volumedetect` (mean
 | 2026-11-25 | Video 2 + Profilbild | „Vergiss nicht, dich zu verbessern, indem du aus all deinen Fehlern lernst“ | Fehler-Logbuch 3a + Abgabe-Checkliste 3b eingeführt; QA-Skript automatisiert die Zahlenprüfung; nach jeder Aufgabe neue Fehler eintragen |
 | 2026-11-26 | Video 3 „GTA 6“ (gepostet) | „Scheint das beste zu sein, geht etwas viral, Thema sehr interessant – gefällt mir richtig richtig gut“ | GTA-Video = neues Top-Vorbild; Viral-Rezept 1.9 (Trend-Jacking + Zahl pro Sekunde + Live-Zähler + Rekord-Vergleich) bei jeder Themenwahl zuerst anwenden |
 | 2026-11-26 | Video 5 „Black Friday“ | „Dieses Video war auch gut“ + Wunsch: am Anfang etwas Kontroverses sagen/fragen, damit Zuschauer länger dranbleiben | Neue Pflicht-Regel 1.7b: kontroverser Hook mit Formeln + Leitplanken; Provokation am Ende als Kommentar-Frage spiegeln |
+| 2026-12-02 | Video 6 „Cent-Wette“ | „Diese Idee gefällt mir nicht“ (vermutlich das Thema) + neue Referenz 5 (Story-Serie) | Mathe-Gedankenexperimente zurückstellen; neue Richtung prüfen: fiktive Mystery-Story-Serien mit Geld-Köder (1.7e) |
