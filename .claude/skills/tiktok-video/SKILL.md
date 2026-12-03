@@ -453,6 +453,7 @@ Nach jeder Abgabe 3 Zeilen: **Gut** (behalten) · **Schwach** (nächstes Mal än
 - *Letzte Bahn T1–T3 (2026-12-03):* Gut – 3 Teile aus einem Template, Durchsage-Stimme als zweite Ebene, harte
   Hell/Dunkel-Kontraste (Lichter aus, rote Station). Schwach – Figuren/Arme noch blockhaft, Erzähler sitzt viel.
   Nächstes Mal – mehr Bewegung im Raum (gehen, umdrehen) pro Teil, Figuren mit weicheren Formen.
+  User-Urteil: zu viele Schnitte/Blickwechsel, Figuren ohne Mimik, zu oft Horror → siehe Feedback 2026-12-03.
 
 ---
 
@@ -514,3 +515,4 @@ Nach jeder Abgabe 3 Zeilen: **Gut** (behalten) · **Schwach** (nächstes Mal än
 | 2026-12-02 | „23:47 Teil 2“ Endkarte | „Aber ohne dass da oben Teil 3 steht“ | Endkarte nur Frage + 2 Optionen + „Schreib 1 oder 2“, kein „TEIL N“ |
 | 2026-12-02 | Entscheidungs-Endkarte | „Genau richtig und perfekt“ | Endkarte (Frage + 1/2-Optionen, ohne TEIL-Titel) ist bestätigter Standard – nicht mehr ändern |
 | 2026-12-03 | Auftrag „Letzte Bahn“ 3 Teile autonom | „Mach 3 Parts, 30–50 s, ich erwarte drei gute Videos“ | Trilogie aus einem Template (1.7k); eigenständige Produktion inkl. Prüfung ohne Rückfragen |
+| 2026-12-03 | „Letzte Bahn“ T1–T3 | „Figuren brauchen mehr Bewegung und Mimik, zu viele Schnitte, jedes Mal Horror – anderes Beispiel“ | (1) Figuren mit Gesicht + Mimik (Augen blinzeln, Brauen, Mund, Kopf/Hände bewegen), sichtbar im Bild statt nur Silhouetten; (2) wenige, langsame Kamerabewegungen – eine durchgehende Einstellung pro Szene, max. 3–4 Blickwechsel pro Video, keine Hin-und-her-Schwenks; (3) Genre wechseln: nicht jedes Mal Horror – auch Drama/Comedy/Romance/Wholesome-Mystery; vor neuem Genre Idee kurz bestätigen lassen |
