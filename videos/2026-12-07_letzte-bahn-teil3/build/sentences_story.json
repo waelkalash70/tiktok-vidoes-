@@ -1,0 +1,55 @@
+{
+ "lead": 0.0,
+ "T": 37.4,
+ "sentences": [
+  {
+   "id": "s1",
+   "kind": "ich",
+   "text": "Ich steig aus.",
+   "start": 0.38,
+   "end": 1.62
+  },
+  {
+   "id": "s2",
+   "kind": "ich",
+   "text": "Das ist meine Station. Aber irgendwas ist falsch.",
+   "start": 4.55,
+   "end": 8.23
+  },
+  {
+   "id": "s3",
+   "kind": "ich",
+   "text": "Die Uhr… läuft rückwärts.",
+   "start": 10.15,
+   "end": 12.23
+  },
+  {
+   "id": "A5",
+   "kind": "ansage",
+   "text": "Zurückbleiben, bitte.",
+   "start": 13.3,
+   "end": 14.58
+  },
+  {
+   "id": "s4",
+   "kind": "ich",
+   "text": "…Da drin. Das bin ich.",
+   "start": 20.0,
+   "end": 21.91
+  },
+  {
+   "id": "s5",
+   "kind": "ich",
+   "text": "Eine neue Nachricht.",
+   "start": 25.74,
+   "end": 27.06
+  },
+  {
+   "id": "s6",
+   "kind": "ich",
+   "text": "…von meiner eigenen Nummer.",
+   "start": 28.74,
+   "end": 30.26
+  }
+ ]
+}

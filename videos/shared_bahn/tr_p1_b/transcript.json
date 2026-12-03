@@ -1,0 +1,206 @@
+[
+  {
+    "text": "Ich",
+    "start": 0.12,
+    "end": 0.21,
+    "id": "w0"
+  },
+  {
+    "text": "habe",
+    "start": 0.21,
+    "end": 0.49,
+    "id": "w1"
+  },
+  {
+    "text": "die",
+    "start": 0.49,
+    "end": 0.62,
+    "id": "w2"
+  },
+  {
+    "text": "letzte",
+    "start": 0.74,
+    "end": 1.12,
+    "id": "w3"
+  },
+  {
+    "text": "Bahn",
+    "start": 1.12,
+    "end": 1.4,
+    "id": "w4"
+  },
+  {
+    "text": "genommen.",
+    "start": 1.4,
+    "end": 2.01,
+    "id": "w5"
+  },
+  {
+    "text": "Das",
+    "start": 2.28,
+    "end": 2.49,
+    "id": "w6"
+  },
+  {
+    "text": "war",
+    "start": 2.49,
+    "end": 2.8,
+    "id": "w7"
+  },
+  {
+    "text": "ein",
+    "start": 2.9,
+    "end": 3.11,
+    "id": "w8"
+  },
+  {
+    "text": "Fehler.",
+    "start": 3.27,
+    "end": 3.84,
+    "id": "w9"
+  },
+  {
+    "text": "Sie",
+    "start": 3.96,
+    "end": 4.11,
+    "id": "w10"
+  },
+  {
+    "text": "hält",
+    "start": 4.11,
+    "end": 4.47,
+    "id": "w11"
+  },
+  {
+    "text": "nicht.",
+    "start": 4.58,
+    "end": 5.2,
+    "id": "w12"
+  },
+  {
+    "text": "Kein",
+    "start": 5.32,
+    "end": 5.72,
+    "id": "w13"
+  },
+  {
+    "text": "Netz.",
+    "start": 5.72,
+    "end": 6.28,
+    "id": "w14"
+  },
+  {
+    "text": "Und",
+    "start": 6.4,
+    "end": 6.56,
+    "id": "w15"
+  },
+  {
+    "text": "niemand",
+    "start": 6.56,
+    "end": 7.21,
+    "id": "w16"
+  },
+  {
+    "text": "hier.",
+    "start": 7.21,
+    "end": 7.87,
+    "id": "w17"
+  },
+  {
+    "text": "Moment.",
+    "start": 8,
+    "end": 8.83,
+    "id": "w18"
+  },
+  {
+    "text": "Im",
+    "start": 8.99,
+    "end": 9.02,
+    "id": "w19"
+  },
+  {
+    "text": "nächsten",
+    "start": 9.02,
+    "end": 9.52,
+    "id": "w20"
+  },
+  {
+    "text": "Wagen",
+    "start": 9.62,
+    "end": 9.91,
+    "id": "w21"
+  },
+  {
+    "text": "sitzen",
+    "start": 9.99,
+    "end": 10.37,
+    "id": "w22"
+  },
+  {
+    "text": "Leute.",
+    "start": 10.37,
+    "end": 10.79,
+    "id": "w23"
+  },
+  {
+    "text": "Die",
+    "start": 11.08,
+    "end": 11.17,
+    "id": "w24"
+  },
+  {
+    "text": "waren",
+    "start": 11.17,
+    "end": 11.51,
+    "id": "w25"
+  },
+  {
+    "text": "vorhin",
+    "start": 11.51,
+    "end": 11.91,
+    "id": "w26"
+  },
+  {
+    "text": "nicht",
+    "start": 12.07,
+    "end": 12.26,
+    "id": "w27"
+  },
+  {
+    "text": "da.",
+    "start": 12.26,
+    "end": 12.64,
+    "id": "w28"
+  },
+  {
+    "text": "Sie",
+    "start": 12.76,
+    "end": 12.82,
+    "id": "w29"
+  },
+  {
+    "text": "sehen",
+    "start": 12.82,
+    "end": 13.13,
+    "id": "w30"
+  },
+  {
+    "text": "mich",
+    "start": 13.13,
+    "end": 13.26,
+    "id": "w31"
+  },
+  {
+    "text": "alle",
+    "start": 13.38,
+    "end": 13.59,
+    "id": "w32"
+  },
+  {
+    "text": "an.",
+    "start": 13.74,
+    "end": 13.96,
+    "id": "w33"
+  }
+]

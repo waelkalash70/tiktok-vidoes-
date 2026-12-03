@@ -1,0 +1,230 @@
+[
+  {
+    "text": "Ich",
+    "start": 0.4,
+    "end": 0.42,
+    "id": "w0"
+  },
+  {
+    "text": "bleib",
+    "start": 0.5,
+    "end": 1.12,
+    "id": "w1"
+  },
+  {
+    "text": "sitzen.",
+    "start": 1.12,
+    "end": 2,
+    "id": "w2"
+  },
+  {
+    "text": "Die",
+    "start": 2,
+    "end": 2.46,
+    "id": "w3"
+  },
+  {
+    "text": "Türen",
+    "start": 2.46,
+    "end": 2.92,
+    "id": "w4"
+  },
+  {
+    "text": "gehen",
+    "start": 2.92,
+    "end": 3.5,
+    "id": "w5"
+  },
+  {
+    "text": "zu,",
+    "start": 3.5,
+    "end": 3.74,
+    "id": "w6"
+  },
+  {
+    "text": "wir",
+    "start": 3.74,
+    "end": 4.68,
+    "id": "w7"
+  },
+  {
+    "text": "fahren",
+    "start": 4.68,
+    "end": 5.5,
+    "id": "w8"
+  },
+  {
+    "text": "weiter.",
+    "start": 5.5,
+    "end": 7,
+    "id": "w9"
+  },
+  {
+    "text": "Eine",
+    "start": 7.5,
+    "end": 7.59,
+    "id": "w10"
+  },
+  {
+    "text": "Nachricht,",
+    "start": 7.59,
+    "end": 9.2,
+    "id": "w11"
+  },
+  {
+    "text": "unbekannt.",
+    "start": 9.49,
+    "end": 10.93,
+    "id": "w12"
+  },
+  {
+    "text": "Bitte",
+    "start": 11.4,
+    "end": 11.41,
+    "id": "w13"
+  },
+  {
+    "text": "bleiben",
+    "start": 11.5,
+    "end": 11.99,
+    "id": "w14"
+  },
+  {
+    "text": "Sie",
+    "start": 11.99,
+    "end": 12.24,
+    "id": "w15"
+  },
+  {
+    "text": "sitzen.",
+    "start": 12.24,
+    "end": 12.8,
+    "id": "w16"
+  },
+  {
+    "text": "Wem",
+    "start": 13,
+    "end": 13.74,
+    "id": "w17"
+  },
+  {
+    "text": "soll",
+    "start": 13.74,
+    "end": 14.5,
+    "id": "w18"
+  },
+  {
+    "text": "ich",
+    "start": 14.5,
+    "end": 14.82,
+    "id": "w19"
+  },
+  {
+    "text": "glauben?",
+    "start": 15.68,
+    "end": 18,
+    "id": "w20"
+  },
+  {
+    "text": "Die",
+    "start": 18.4,
+    "end": 18.41,
+    "id": "w21"
+  },
+  {
+    "text": "Lichter",
+    "start": 18.5,
+    "end": 19.37,
+    "id": "w22"
+  },
+  {
+    "text": "gehen",
+    "start": 19.37,
+    "end": 19.62,
+    "id": "w23"
+  },
+  {
+    "text": "aus,",
+    "start": 20.06,
+    "end": 20.74,
+    "id": "w24"
+  },
+  {
+    "text": "Wagen",
+    "start": 20.74,
+    "end": 21.43,
+    "id": "w25"
+  },
+  {
+    "text": "für",
+    "start": 21.43,
+    "end": 21.81,
+    "id": "w26"
+  },
+  {
+    "text": "Wagen.",
+    "start": 21.84,
+    "end": 23,
+    "id": "w27"
+  },
+  {
+    "text": "Nächster",
+    "start": 23,
+    "end": 24.31,
+    "id": "w28"
+  },
+  {
+    "text": "Halt,",
+    "start": 24.31,
+    "end": 25.29,
+    "id": "w29"
+  },
+  {
+    "text": "Ihr",
+    "start": 25.67,
+    "end": 25.79,
+    "id": "w30"
+  },
+  {
+    "text": "Zuhause.",
+    "start": 25.96,
+    "end": 27,
+    "id": "w31"
+  },
+  {
+    "text": "Woher",
+    "start": 27,
+    "end": 27.5,
+    "id": "w32"
+  },
+  {
+    "text": "wissen",
+    "start": 27.5,
+    "end": 28.12,
+    "id": "w33"
+  },
+  {
+    "text": "die,",
+    "start": 28.12,
+    "end": 28.57,
+    "id": "w34"
+  },
+  {
+    "text": "wo",
+    "start": 28.57,
+    "end": 28.64,
+    "id": "w35"
+  },
+  {
+    "text": "ich",
+    "start": 28.64,
+    "end": 28.84,
+    "id": "w36"
+  },
+  {
+    "text": "wohne?",
+    "start": 29.14,
+    "end": 30,
+    "id": "w37"
+  }
+]

@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Nunito"; }
+    #ende { position: absolute; left: 124px; width: 650px; top: 600px; text-align: center; }
+    #ende .q { font-weight: 900; font-size: 66px; color: #ffd400; line-height: 1.1; }
+    #ende .o { display: flex; align-items: center; gap: 26px; margin: 30px auto 0; width: 560px; padding: 22px 30px; border-radius: 26px;
+      background: rgba(255,255,255,0.08); border: 3px solid rgba(255,255,255,0.35); text-align: left; }
+    #ende .o b { flex: none; width: 78px; height: 78px; border-radius: 50%; background: #ff3b3b; color: #fff; font-weight: 900; font-size: 50px;
+      display: flex; align-items: center; justify-content: center; }
+    #ende .o b.two { background: #3b7bff; }
+    #ende .o span { font-weight: 900; font-size: 44px; color: #fff; }
+    #ende .s { margin-top: 38px; font-weight: 800; font-size: 38px; color: #c9c9cf; line-height: 1.25; }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
+    <div id="ende" class="clip" data-start="33.15" data-duration="4.25" data-track-index="2"><div class="q">Was soll er tun?</div><div class="o o1"><b>1</b><span>Zurückschreiben</span></div><div class="o o2"><b class="two">2</b><span>Der Bahn nachrennen</span></div><div class="s">Schreib 1 oder 2<br>in die Kommentare</div></div>
+  </div>
+  <script>
+    (function () {
+      const B = {"ende": 32.8, "T": 37.4};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ende .q", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, B.ende + 0.6);
+      tl.fromTo("#ende .o1", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, B.ende + 0.95);
+      tl.fromTo("#ende .o2", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, B.ende + 1.2);
+      tl.fromTo("#ende .s", { opacity: 0 }, { opacity: 1, duration: 0.4 }, B.ende + 1.55);
+      tl.to({}, { duration: 0.01 }, 37.4 - 0.01);
+      window.__timelines["hud"] = tl;
+    })();
+  </script>
+</template>

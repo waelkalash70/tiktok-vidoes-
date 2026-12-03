@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 124px; width: 650px; top: 1010px; height: 236px; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+    .t { display: inline-block; font-family: "Nunito"; font-weight: 900; font-size: 58px; line-height: 1.12; color: #fff;
+      -webkit-text-stroke: 7px #000; paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.8); }
+    .t.a { color: #ffab2e; }
+    .lab { display: block; margin: 0 auto 10px; font-family: "Inter"; font-weight: 900; font-size: 28px; letter-spacing: 6px; color: #ffab2e;
+      -webkit-text-stroke: 4px #000; paint-order: stroke fill; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap0" class="cap clip" data-start="0.43" data-duration="1.6" data-track-index="0"><div class="w"><span id="capt0" class="t">Ich bleib sitzen.</span></div></div>
+    <div id="cap1" class="cap clip" data-start="2.71" data-duration="2.9" data-track-index="0"><div class="w"><span id="capt1" class="t">Die Türen gehen zu. Wir fahren weiter.</span></div></div>
+    <div id="cap2" class="cap clip" data-start="7.43" data-duration="2.44" data-track-index="0"><div class="w"><span id="capt2" class="t">Eine Nachricht. Unbekannt.</span></div></div>
+    <div id="cap3" class="cap clip" data-start="11.32" data-duration="2.08" data-track-index="0"><div class="w"><div class="lab">DURCHSAGE</div><span id="capt3" class="t a">Bitte bleiben Sie sitzen.</span></div></div>
+    <div id="cap4" class="cap clip" data-start="13.93" data-duration="1.72" data-track-index="0"><div class="w"><span id="capt4" class="t">…Wem soll ich glauben?</span></div></div>
+    <div id="cap5" class="cap clip" data-start="18.68" data-duration="3.0" data-track-index="0"><div class="w"><span id="capt5" class="t">Die Lichter gehen aus. Wagen für Wagen.</span></div></div>
+    <div id="cap6" class="cap clip" data-start="23.63" data-duration="2.8" data-track-index="0"><div class="w"><div class="lab">DURCHSAGE</div><span id="capt6" class="t a">Nächster Halt: Ihr Zuhause.</span></div></div>
+    <div id="cap7" class="cap clip" data-start="27.06" data-duration="2.16" data-track-index="0"><div class="w"><span id="capt7" class="t">…woher wissen die, wo ich wohne?</span></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      [[0, 0.43], [1, 2.71], [2, 7.430000000000001], [3, 11.319999999999999], [4, 13.93], [5, 18.68], [6, 23.63], [7, 27.06]].forEach(([i, t]) => tl.fromTo("#capt" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12 }, t));
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

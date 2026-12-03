@@ -1,0 +1,182 @@
+[
+  {
+    "text": "Ich",
+    "start": 0.1,
+    "end": 0.24,
+    "id": "w0"
+  },
+  {
+    "text": "bleib",
+    "start": 0.24,
+    "end": 0.63,
+    "id": "w1"
+  },
+  {
+    "text": "sitzen.",
+    "start": 0.63,
+    "end": 1.25,
+    "id": "w2"
+  },
+  {
+    "text": "Die",
+    "start": 1.56,
+    "end": 1.71,
+    "id": "w3"
+  },
+  {
+    "text": "Türen",
+    "start": 1.71,
+    "end": 2.11,
+    "id": "w4"
+  },
+  {
+    "text": "gehen",
+    "start": 2.11,
+    "end": 2.49,
+    "id": "w5"
+  },
+  {
+    "text": "zu.",
+    "start": 2.49,
+    "end": 2.71,
+    "id": "w6"
+  },
+  {
+    "text": "Wir",
+    "start": 3.06,
+    "end": 3.15,
+    "id": "w7"
+  },
+  {
+    "text": "fahren",
+    "start": 3.21,
+    "end": 3.53,
+    "id": "w8"
+  },
+  {
+    "text": "weiter.",
+    "start": 3.54,
+    "end": 4.13,
+    "id": "w9"
+  },
+  {
+    "text": "Eine",
+    "start": 4.24,
+    "end": 4.4,
+    "id": "w10"
+  },
+  {
+    "text": "Nachricht.",
+    "start": 4.46,
+    "end": 5.35,
+    "id": "w11"
+  },
+  {
+    "text": "Unbekannt.",
+    "start": 5.36,
+    "end": 6.48,
+    "id": "w12"
+  },
+  {
+    "text": "Wem",
+    "start": 6.56,
+    "end": 6.72,
+    "id": "w13"
+  },
+  {
+    "text": "soll",
+    "start": 6.72,
+    "end": 7.04,
+    "id": "w14"
+  },
+  {
+    "text": "ich",
+    "start": 7.04,
+    "end": 7.28,
+    "id": "w15"
+  },
+  {
+    "text": "glauben?",
+    "start": 7.28,
+    "end": 8.1,
+    "id": "w16"
+  },
+  {
+    "text": "Die",
+    "start": 8.2,
+    "end": 8.3,
+    "id": "w17"
+  },
+  {
+    "text": "Lichter",
+    "start": 8.3,
+    "end": 8.76,
+    "id": "w18"
+  },
+  {
+    "text": "gehen",
+    "start": 8.76,
+    "end": 9.09,
+    "id": "w19"
+  },
+  {
+    "text": "aus.",
+    "start": 9.09,
+    "end": 9.35,
+    "id": "w20"
+  },
+  {
+    "text": "Wagen",
+    "start": 9.6,
+    "end": 9.92,
+    "id": "w21"
+  },
+  {
+    "text": "für",
+    "start": 9.92,
+    "end": 10.16,
+    "id": "w22"
+  },
+  {
+    "text": "Wagen.",
+    "start": 10.16,
+    "end": 10.77,
+    "id": "w23"
+  },
+  {
+    "text": "Woher",
+    "start": 10.92,
+    "end": 11.15,
+    "id": "w24"
+  },
+  {
+    "text": "wissen",
+    "start": 11.15,
+    "end": 11.56,
+    "id": "w25"
+  },
+  {
+    "text": "die,",
+    "start": 11.56,
+    "end": 11.88,
+    "id": "w26"
+  },
+  {
+    "text": "wo",
+    "start": 11.88,
+    "end": 12.02,
+    "id": "w27"
+  },
+  {
+    "text": "ich",
+    "start": 12.02,
+    "end": 12.07,
+    "id": "w28"
+  },
+  {
+    "text": "wohne?",
+    "start": 12.42,
+    "end": 12.82,
+    "id": "w29"
+  }
+]

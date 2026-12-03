@@ -1,0 +1,62 @@
+{
+ "lead": 0.0,
+ "T": 37.4,
+ "sentences": [
+  {
+   "id": "s1",
+   "kind": "ich",
+   "text": "Ich bleib sitzen.",
+   "start": 0.48,
+   "end": 1.68
+  },
+  {
+   "id": "s2",
+   "kind": "ich",
+   "text": "Die Türen gehen zu. Wir fahren weiter.",
+   "start": 2.76,
+   "end": 5.26
+  },
+  {
+   "id": "s3",
+   "kind": "ich",
+   "text": "Eine Nachricht. Unbekannt.",
+   "start": 7.48,
+   "end": 9.52
+  },
+  {
+   "id": "A3",
+   "kind": "ansage",
+   "text": "Bitte bleiben Sie sitzen.",
+   "start": 11.37,
+   "end": 13.05
+  },
+  {
+   "id": "s4",
+   "kind": "ich",
+   "text": "…Wem soll ich glauben?",
+   "start": 13.98,
+   "end": 15.3
+  },
+  {
+   "id": "s5",
+   "kind": "ich",
+   "text": "Die Lichter gehen aus. Wagen für Wagen.",
+   "start": 18.73,
+   "end": 21.33
+  },
+  {
+   "id": "A4",
+   "kind": "ansage",
+   "text": "Nächster Halt: Ihr Zuhause.",
+   "start": 23.68,
+   "end": 26.08
+  },
+  {
+   "id": "s6",
+   "kind": "ich",
+   "text": "…woher wissen die, wo ich wohne?",
+   "start": 27.11,
+   "end": 28.87
+  }
+ ]
+}

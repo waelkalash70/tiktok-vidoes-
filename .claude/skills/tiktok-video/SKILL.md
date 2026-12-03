@@ -217,6 +217,27 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
   Suppe. Arme y −0,36 (halten Handy unten, verdecken den Chat nicht), Handy-Skala 0,95, Handy oben pov.y −0,09
   (kollidiert nicht mit Regel-Overlay). Kamera mit Handy ≥ 0,9 m vor Wänden/Türen.
 
+### 1.7k STORY „Letzte Bahn“ (Trilogie, 2026-12-03) – Vorlage `videos/shared_bahn/` (3 Teile aus EINEM Template)
+- **Pipeline:** `shared_bahn/cut_parts.py` schneidet Erzähler (Kevin) + Durchsagen (Melissa, PA-Filter
+  `highpass 280, lowpass 3600, aecho, volume 1.25`) satzweise für alle 3 Teile; `shared_bahn/build_bahn.py <1|2|3>`
+  baut index/hud/captions aus `bahn.tpl.html` mit einer CFG pro Teil (Geschwindigkeits-Keys, Stationen, Türen,
+  LED-Texte, Handy-UI, Kamera-Keys `[t0,t1,x,y,z,yaw,pitch,fov]`, Lichter-aus, Doppelgänger). Fahrgeräusch-Lautstärke
+  folgt per ffmpeg-`volume`-Ausdruck der Geschwindigkeit. Gong 1,55 s vor jeder Durchsage; Durchsage-Untertitel orange
+  mit Label „DURCHSAGE“. Kosten ~2.050 Credits für 3 Videos (2 Takes je Teil, bessere Aussprache gewählt).
+- **3D-Zug:** Wagen = Alpha-Cutout-Canvas-Wände (Fenster/Türen ausgeschnitten), 3 Wagen, Umgebung bewegt sich
+  (`env.position.z = Strecke(t)`), Station dort, wo Strecke(t_stop) liegt. Tunnel-Lampen als 1,3 m lange Streifen
+  (wirken wie Bewegungsunschärfe). Passagiere = Silhouetten mit leerer heller Gesichtsscheibe, Köpfe drehen sich.
+- **Story-Bibel:** T1 Letzte Bahn 00:13, kein Netz, „Ostbahnhof“ wird ohne Halt durchfahren, plötzlich Leute im
+  nächsten Wagen, alle drehen die Köpfe → „Endstation. Bitte alle aussteigen.“ (1 Aussteigen / 2 Sitzen bleiben).
+  T2 bleibt sitzen, Nachricht „Unbekannt: Steig beim nächsten Halt aus. Egal, was die Durchsage sagt.“ vs. Durchsage
+  „Bitte bleiben Sie sitzen.“, Lichter gehen Wagen für Wagen aus, „Nächster Halt: Ihr Zuhause.“, Gesichter am Türfenster
+  (1 Nachricht / 2 Durchsage). T3 steigt am LINDENHOF aus, Bahnhofsuhr läuft rückwärts, Bahn fährt ab – auf seinem
+  Platz sitzt er selbst; Nachricht von der eigenen Nummer „Du hättest sitzen bleiben sollen.“, Bahnsteiglichter gehen
+  von hinten nach vorne aus (1 Zurückschreiben / 2 Der Bahn nachrennen). Offen: Wer schreibt? Wer sind die Leute? Welcher ist echt?
+- **Lessons:** Kamera-Sichtlinie zu Schlüssel-Objekten (Stirntür-Fenster, LED) gegen Stangen/Handläufe prüfen (Stange
+  stand genau in der Blickachse; Handlauf verdeckte die LED). Unbeleuchtete Wagen + MeshBasic-Gesichter = stärkstes Bild.
+  Hook-Bild = Perspektive durch den leeren Wagen (nicht seitlich aufs dunkle Fenster – das war fast schwarz).
+
 ### 1.7h Film-Inspiration (User-Wunsch 2026-12-02: „berühmte Filme als Inspiration + eigene Magie“)
 - **Erlaubt:** PRINZIP/Grundidee/Spannungsmuster eines Films (Zeitschleife, tödliches Spiel um Geld, 24 h alles
   ausgeben, beobachtet werden, Zukunft vorhersagen) – Tropes gehören niemandem.
@@ -417,12 +438,21 @@ die Gegenmaßnahme **automatisieren** (Prüfskript, Vorlage, Checkliste) statt s
 | F38 | Goldene Augen unsichtbar | Augen lagen innerhalb der Kapuzen-Kugel | Leuchtende Details immer außerhalb umschließender Meshes platzieren, im Snapshot verifizieren |
 | F39 | Kamerabild auf dem Handy verschmolz mit dem echten Raum | Kein Rahmen, gleiche Farben | Display-Inhalte, die sich von der Realität unterscheiden sollen, immer mit Rahmen + eigener Tönung absetzen |
 | F40 | Kamera-UI (REC) sichtbar, während das Handy unten war; REC-Text abgeschnitten | UI unabhängig von phoneUp; Text zu weit rechts | Overlays an phoneUp koppeln; Canvas-Texte ≥ 40 px vom Rand |
+| F41 | Durchsage-Stimme sprach „/“ als „Schrägstrich“ | Mehrere Ansagen in einem TTS-Lauf mit „/“ getrennt | Ansagen mit Punkt + Absatz trennen; nach jedem TTS-Lauf Whisper-Check auf Fremdwörter |
+| F42 | LED-Anzeige halb verdeckt, Stange mitten in der Blickachse zur Stirntür | Requisiten ohne Sichtlinien-Prüfung platziert | Vor dem Snapshot Sichtlinie Kamera→Schlüsselobjekt durchrechnen; Snapshot-Ausschnitt in Originalgröße prüfen |
+| F43 | Seitlicher Fensterblick im Tunnel fast schwarz (schwacher Hook) | Tunnel ohne Licht, Kamera zu nah an Bank | Erstes Bild immer mit Tiefe + Lichtquellen; Tunnelwände leicht emissiv, Lampen als Streifen |
 
 ### 3b. Checkliste vor jeder Abgabe (aus 3a abgeleitet)
 1. `qa_skript.py` ohne FEHLER · 2. Zahlen nachgerechnet/Quelle geprüft · 3. `check --json`: keine Fehler, kein
 `outside_safe_zone` · 4. Snapshot-Kontaktbogen an jeder Satzgrenze angesehen (Text lesbar, nichts verdeckt, Zähler
 plausibel) · 5. Nach Render: ffprobe (1080×1920, Länge), `volumedetect` (mean ≈ −15 dB), Kontaktbogen aus dem MP4 · 5b. jede neue SFX-Datei per `volumedetect` (F36) ·
-6. `git status` sauber, gepusht · 7. Neue Fehler in 3a eintragen.
+6. `git status` sauber, gepusht · 7. Neue Fehler in 3a eintragen · 8. Kein Schwarz-Fade am Anfang (≤ 0,12 s), erstes Bild hell + mit Tiefe · 9. Selbst-Review (3c) schreiben.
+
+### 3c. Selbst-Review nach jedem Video (PFLICHT, User-Wunsch 2026-12-03: „verbessere dich von Video zu Video“)
+Nach jeder Abgabe 3 Zeilen: **Gut** (behalten) · **Schwach** (nächstes Mal ändern) · **Nächste Verbesserung**.
+- *Letzte Bahn T1–T3 (2026-12-03):* Gut – 3 Teile aus einem Template, Durchsage-Stimme als zweite Ebene, harte
+  Hell/Dunkel-Kontraste (Lichter aus, rote Station). Schwach – Figuren/Arme noch blockhaft, Erzähler sitzt viel.
+  Nächstes Mal – mehr Bewegung im Raum (gehen, umdrehen) pro Teil, Figuren mit weicheren Formen.
 
 ---
 
@@ -483,3 +513,4 @@ plausibel) · 5. Nach Render: ffprobe (1080×1920, Länge), `volumedetect` (mean
 | 2026-12-02 | „23:47 Teil 2“ | „Stell am Ende des Videos immer zwei Fragen, sodass die Zuschauer am Ende entscheiden müssen“ | Neue Pflicht 1.7j: Entscheidungs-Endkarte mit 2 Optionen (1/2 kommentieren); Mehrheit bestimmt nächsten Teil; gilt für alle Videos |
 | 2026-12-02 | „23:47 Teil 2“ Endkarte | „Aber ohne dass da oben Teil 3 steht“ | Endkarte nur Frage + 2 Optionen + „Schreib 1 oder 2“, kein „TEIL N“ |
 | 2026-12-02 | Entscheidungs-Endkarte | „Genau richtig und perfekt“ | Endkarte (Frage + 1/2-Optionen, ohne TEIL-Titel) ist bestätigter Standard – nicht mehr ändern |
+| 2026-12-03 | Auftrag „Letzte Bahn“ 3 Teile autonom | „Mach 3 Parts, 30–50 s, ich erwarte drei gute Videos“ | Trilogie aus einem Template (1.7k); eigenständige Produktion inkl. Prüfung ohne Rückfragen |

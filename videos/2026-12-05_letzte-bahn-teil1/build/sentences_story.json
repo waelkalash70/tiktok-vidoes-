@@ -1,0 +1,69 @@
+{
+ "lead": 0.0,
+ "T": 40.6,
+ "sentences": [
+  {
+   "id": "s1",
+   "kind": "ich",
+   "text": "Ich hab die letzte Bahn genommen.",
+   "start": 0.23,
+   "end": 1.91
+  },
+  {
+   "id": "s2",
+   "kind": "ich",
+   "text": "Das war ein Fehler.",
+   "start": 2.87,
+   "end": 3.86
+  },
+  {
+   "id": "A1",
+   "kind": "ansage",
+   "text": "Nächster Halt: Ostbahnhof.",
+   "start": 4.733,
+   "end": 6.92
+  },
+  {
+   "id": "s3",
+   "kind": "ich",
+   "text": "…Sie hält nicht.",
+   "start": 11.1,
+   "end": 12.0
+  },
+  {
+   "id": "s4",
+   "kind": "ich",
+   "text": "Kein Netz. Und niemand hier.",
+   "start": 13.39,
+   "end": 15.56
+  },
+  {
+   "id": "s5",
+   "kind": "ich",
+   "text": "Moment… im nächsten Wagen sitzen Leute.",
+   "start": 18.31,
+   "end": 20.6
+  },
+  {
+   "id": "s6",
+   "kind": "ich",
+   "text": "Die waren vorhin nicht da.",
+   "start": 21.63,
+   "end": 22.97
+  },
+  {
+   "id": "s7",
+   "kind": "ich",
+   "text": "…sie sehen mich alle an.",
+   "start": 27.75,
+   "end": 29.11
+  },
+  {
+   "id": "A2",
+   "kind": "ansage",
+   "text": "Endstation. Bitte alle aussteigen.",
+   "start": 30.38,
+   "end": 33.3
+  }
+ ]
+}

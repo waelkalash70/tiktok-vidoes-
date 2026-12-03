@@ -1,0 +1,158 @@
+[
+  {
+    "text": "Ich",
+    "start": 0.13,
+    "end": 0.37,
+    "id": "w0"
+  },
+  {
+    "text": "steig",
+    "start": 0.37,
+    "end": 0.98,
+    "id": "w1"
+  },
+  {
+    "text": "aus.",
+    "start": 0.98,
+    "end": 1.44,
+    "id": "w2"
+  },
+  {
+    "text": "Das",
+    "start": 1.57,
+    "end": 1.74,
+    "id": "w3"
+  },
+  {
+    "text": "ist",
+    "start": 1.74,
+    "end": 2.03,
+    "id": "w4"
+  },
+  {
+    "text": "meine",
+    "start": 2.03,
+    "end": 2.53,
+    "id": "w5"
+  },
+  {
+    "text": "Station,",
+    "start": 2.96,
+    "end": 3.44,
+    "id": "w6"
+  },
+  {
+    "text": "aber",
+    "start": 3.44,
+    "end": 3.76,
+    "id": "w7"
+  },
+  {
+    "text": "irgendwas",
+    "start": 3.76,
+    "end": 4.22,
+    "id": "w8"
+  },
+  {
+    "text": "ist",
+    "start": 4.38,
+    "end": 4.75,
+    "id": "w9"
+  },
+  {
+    "text": "falsch.",
+    "start": 4.83,
+    "end": 5.36,
+    "id": "w10"
+  },
+  {
+    "text": "Die",
+    "start": 5.49,
+    "end": 5.67,
+    "id": "w11"
+  },
+  {
+    "text": "Uhr",
+    "start": 5.71,
+    "end": 6.06,
+    "id": "w12"
+  },
+  {
+    "text": "läuft",
+    "start": 6.06,
+    "end": 6.45,
+    "id": "w13"
+  },
+  {
+    "text": "rückwärts.",
+    "start": 6.76,
+    "end": 7.72,
+    "id": "w14"
+  },
+  {
+    "text": "Dadrin,",
+    "start": 7.82,
+    "end": 8.81,
+    "id": "w15"
+  },
+  {
+    "text": "das",
+    "start": 8.81,
+    "end": 9.24,
+    "id": "w16"
+  },
+  {
+    "text": "bin",
+    "start": 9.24,
+    "end": 9.63,
+    "id": "w17"
+  },
+  {
+    "text": "ich.",
+    "start": 9.63,
+    "end": 10.1,
+    "id": "w18"
+  },
+  {
+    "text": "Eine",
+    "start": 10.23,
+    "end": 10.41,
+    "id": "w19"
+  },
+  {
+    "text": "neue",
+    "start": 10.45,
+    "end": 10.8,
+    "id": "w20"
+  },
+  {
+    "text": "Nachricht",
+    "start": 10.8,
+    "end": 11.19,
+    "id": "w21"
+  },
+  {
+    "text": "von",
+    "start": 11.62,
+    "end": 11.82,
+    "id": "w22"
+  },
+  {
+    "text": "meiner",
+    "start": 11.82,
+    "end": 12.26,
+    "id": "w23"
+  },
+  {
+    "text": "eignen",
+    "start": 12.26,
+    "end": 12.68,
+    "id": "w24"
+  },
+  {
+    "text": "Nummer.",
+    "start": 12.68,
+    "end": 13.33,
+    "id": "w25"
+  }
+]

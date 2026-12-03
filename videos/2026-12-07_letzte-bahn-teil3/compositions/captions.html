@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 124px; width: 650px; top: 1010px; height: 236px; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+    .t { display: inline-block; font-family: "Nunito"; font-weight: 900; font-size: 58px; line-height: 1.12; color: #fff;
+      -webkit-text-stroke: 7px #000; paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.8); }
+    .t.a { color: #ffab2e; }
+    .lab { display: block; margin: 0 auto 10px; font-family: "Inter"; font-weight: 900; font-size: 28px; letter-spacing: 6px; color: #ffab2e;
+      -webkit-text-stroke: 4px #000; paint-order: stroke fill; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap0" class="cap clip" data-start="0.33" data-duration="1.64" data-track-index="0"><div class="w"><span id="capt0" class="t">Ich steig aus.</span></div></div>
+    <div id="cap1" class="cap clip" data-start="4.5" data-duration="4.08" data-track-index="0"><div class="w"><span id="capt1" class="t">Das ist meine Station. Aber irgendwas ist falsch.</span></div></div>
+    <div id="cap2" class="cap clip" data-start="10.1" data-duration="2.48" data-track-index="0"><div class="w"><span id="capt2" class="t">Die Uhr… läuft rückwärts.</span></div></div>
+    <div id="cap3" class="cap clip" data-start="13.25" data-duration="1.68" data-track-index="0"><div class="w"><div class="lab">DURCHSAGE</div><span id="capt3" class="t a">Zurückbleiben, bitte.</span></div></div>
+    <div id="cap4" class="cap clip" data-start="19.95" data-duration="2.31" data-track-index="0"><div class="w"><span id="capt4" class="t">…Da drin. Das bin ich.</span></div></div>
+    <div id="cap5" class="cap clip" data-start="25.69" data-duration="1.72" data-track-index="0"><div class="w"><span id="capt5" class="t">Eine neue Nachricht.</span></div></div>
+    <div id="cap6" class="cap clip" data-start="28.69" data-duration="1.92" data-track-index="0"><div class="w"><span id="capt6" class="t">…von meiner eigenen Nummer.</span></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      [[0, 0.33], [1, 4.5], [2, 10.1], [3, 13.25], [4, 19.95], [5, 25.689999999999998], [6, 28.689999999999998]].forEach(([i, t]) => tl.fromTo("#capt" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12 }, t));
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

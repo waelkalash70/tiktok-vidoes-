@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 124px; width: 650px; top: 1010px; height: 236px; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+    .t { display: inline-block; font-family: "Nunito"; font-weight: 900; font-size: 58px; line-height: 1.12; color: #fff;
+      -webkit-text-stroke: 7px #000; paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.8); }
+    .t.a { color: #ffab2e; }
+    .lab { display: block; margin: 0 auto 10px; font-family: "Inter"; font-weight: 900; font-size: 28px; letter-spacing: 6px; color: #ffab2e;
+      -webkit-text-stroke: 4px #000; paint-order: stroke fill; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap0" class="cap clip" data-start="0.18" data-duration="2.08" data-track-index="0"><div class="w"><span id="capt0" class="t">Ich hab die letzte Bahn genommen.</span></div></div>
+    <div id="cap1" class="cap clip" data-start="2.82" data-duration="1.39" data-track-index="0"><div class="w"><span id="capt1" class="t">Das war ein Fehler.</span></div></div>
+    <div id="cap2" class="cap clip" data-start="4.683" data-duration="2.587" data-track-index="0"><div class="w"><div class="lab">DURCHSAGE</div><span id="capt2" class="t a">Nächster Halt: Ostbahnhof.</span></div></div>
+    <div id="cap3" class="cap clip" data-start="11.05" data-duration="1.3" data-track-index="0"><div class="w"><span id="capt3" class="t">…Sie hält nicht.</span></div></div>
+    <div id="cap4" class="cap clip" data-start="13.34" data-duration="2.57" data-track-index="0"><div class="w"><span id="capt4" class="t">Kein Netz. Und niemand hier.</span></div></div>
+    <div id="cap5" class="cap clip" data-start="18.26" data-duration="2.69" data-track-index="0"><div class="w"><span id="capt5" class="t">Moment… im nächsten Wagen sitzen Leute.</span></div></div>
+    <div id="cap6" class="cap clip" data-start="21.58" data-duration="1.74" data-track-index="0"><div class="w"><span id="capt6" class="t">Die waren vorhin nicht da.</span></div></div>
+    <div id="cap7" class="cap clip" data-start="27.7" data-duration="1.76" data-track-index="0"><div class="w"><span id="capt7" class="t">…sie sehen mich alle an.</span></div></div>
+    <div id="cap8" class="cap clip" data-start="30.33" data-duration="3.32" data-track-index="0"><div class="w"><div class="lab">DURCHSAGE</div><span id="capt8" class="t a">Endstation. Bitte alle aussteigen.</span></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      [[0, 0.18], [1, 2.8200000000000003], [2, 4.683], [3, 11.049999999999999], [4, 13.34], [5, 18.259999999999998], [6, 21.58], [7, 27.7], [8, 30.33]].forEach(([i, t]) => tl.fromTo("#capt" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.12 }, t));
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>
