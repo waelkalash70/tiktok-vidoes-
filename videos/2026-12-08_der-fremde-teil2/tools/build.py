@@ -108,3 +108,7 @@ cap = f"""<template>
 """
 open(f"{root}/compositions/captions.html", "w").write(cap)
 print("T =", T, "ende =", ende)
+
+# Karaoke-Untertitel ersetzen die Satz-Untertitel (User-Wunsch 2026-12-03)
+import subprocess
+subprocess.run([sys.executable, "-I", f"{root}/tools/captions_karaoke.py", root], check=True)

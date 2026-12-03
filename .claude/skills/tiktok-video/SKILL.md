@@ -38,6 +38,16 @@ Referenzen:
   Rot für Gefahr/Verbote/Feinde („versteckt“, „Finanzamt“). Lautmalerei in GROSSBUCHSTABEN („HUSS!“).
 - Kurzer Pop-In (Scale 0.85→1.0 in ~80 ms), kein langes Einblenden.
 
+### 1.1b UNTERTITEL-STANDARD ab 2026-12-03: Wort-für-Wort-Karaoke (User: „Untertitel zu langweilig“)
+- Recherche 2026 (Hersteller-Blogs, Zahlen nur indikativ): animierte Wort-für-Wort-Untertitel sind Standard bei viralen
+  Clips; Karaoke-Hervorhebung des gesprochenen Worts gilt als stärkster Stil; 2–5 Wörter pro Block; fette Sans-Serif,
+  hoher Kontrast, unteres Mitteldrittel; reines „Hormozi-Gelb“ wirkt übersättigt → reduziert + Akzentfarbe.
+- **Umsetzung** (`videos/2026-12-08_der-fremde-teil2/tools/captions_karaoke.py`): Wortzeiten direkt aus ElevenLabs `words[]`
+  (versetzt um Schnitt + Platzierung), Blöcke ≤ 3 Wörter, Umbruch an Satzzeichen; Block-Pop (scale 0,72→1, back.out);
+  aktives Wort gelb #ffd400 + scale 1,16; Schlüsselwörter (Story-Hinweise) dauerhaft rot #ff4b4b; Nunito 900 86 px,
+  Kontur 11 px + harter Schatten; Sprecher-Label-Pille (z. B. „VERKÄUFERIN“, rosa) für Nebenfiguren; Wortabstand 0,14em
+  (sonst kleben Wörter wegen Kontur + Skalierung zusammen). Untertitel nie über Gesichtern.
+
 ### 1.2 Bildaufbau
 - **Eine Hauptfigur + eine durchgehende Welt.** Keine Stock-Clips, keine harten Themenwechsel.
   Bewegung entsteht durch Kamerafahrten, Zooms, Schwenks innerhalb derselben Szene.
@@ -539,3 +549,4 @@ Nach jeder Abgabe 3 Zeilen: **Gut** (behalten) · **Schwach** (nächstes Mal än
 | 2026-12-03 | Auftrag „Letzte Bahn“ 3 Teile autonom | „Mach 3 Parts, 30–50 s, ich erwarte drei gute Videos“ | Trilogie aus einem Template (1.7k); eigenständige Produktion inkl. Prüfung ohne Rückfragen |
 | 2026-12-03 | „Letzte Bahn“ T1–T3 | „Figuren brauchen mehr Bewegung und Mimik, zu viele Schnitte, jedes Mal Horror – anderes Beispiel“ | (1) Figuren mit Gesicht + Mimik (Augen blinzeln, Brauen, Mund, Kopf/Hände bewegen), sichtbar im Bild statt nur Silhouetten; (2) wenige, langsame Kamerabewegungen – eine durchgehende Einstellung pro Szene, max. 3–4 Blickwechsel pro Video, keine Hin-und-her-Schwenks; (3) Genre wechseln: nicht jedes Mal Horror – auch Drama/Comedy/Romance/Wholesome-Mystery; vor neuem Genre Idee kurz bestätigen lassen |
 | 2026-12-03 | „Der Fremde T2“ v1 | „Fast perfekt“ – Änderung: Junge kommt rein → Frau: „Du warst doch gestern schon hier“ → Junge: „Kann gar nicht sein, ich war nicht mal in der Stadt“ → Frau zeigt Kamera-Video → Hinweise → erst am Ende Zettel: „Den hast du mir gestern gegeben, du holst ihn morgen ab“ | Szenen als DIALOG aufbauen (Figur spricht zuerst, Ich reagiert), nicht als Erzähler-Monolog; Auftritt (reinkommen, Türglocke, Schritte) als Hook; Schlüsselobjekt erst am Ende übergeben. Untertitel nie über Gesichtern → Kameraziel unter das Gesicht (Gesicht im oberen Drittel) |
+| 2026-12-03 | „Der Fremde T2“ v2 | „Gut geworden, Untertitel etwas langweilig – schau, wie populäre TikToks es machen“ | Neuer Standard 1.1b: Wort-für-Wort-Karaoke mit aktivem Wort gelb, Schlüsselwörter rot, Pop-Animation, Sprecher-Label |
