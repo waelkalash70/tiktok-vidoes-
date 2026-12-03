@@ -305,7 +305,8 @@ __SFX__
         // Kamera (ruhig, nur langsame Fahrten)
         const [px, py, pz, tx, ty, tz, fov] = keys(C.cam, t);
         const n1 = noise1(t * 0.7) - 0.5, n2 = noise1(t * 0.9 + 4) - 0.5;
-        camera.position.set(px + n1 * 0.006, py + n2 * 0.005, pz); camera.fov = fov; camera.updateProjectionMatrix();
+        const wk = (t > C.walk[0] && t < C.walk[1]) ? Math.sin(seg(t, C.walk[0], C.walk[1]) * Math.PI) : 0;
+        camera.position.set(px + n1 * 0.006 + Math.sin(t * 5.6) * 0.012 * wk, py + n2 * 0.005 + Math.abs(Math.sin(t * 5.6)) * 0.03 * wk, pz); camera.fov = fov; camera.updateProjectionMatrix();
         camera.lookAt(tx + n2 * 0.004, ty + n1 * 0.004, tz);
         // Verkäuferin: Kopf, Mimik, Atmen
         const [hy, hz, hx, gx, gy, lid, squint, wide, brow, browL, browR, ang, smile] = keys(C.oma, t);

@@ -14,19 +14,20 @@ def save(p, x):
     with wave.open(p, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(d.tobytes())
 
-N = load(f"{root}/build/n_b.mp3"); O = load(f"{root}/build/o_b.mp3")
+N = load(f"{root}/build/n_b.mp3"); O = load(f"{root}/build/o_b.mp3"); K = load(f"{root}/build/k2_a.mp3"); O2 = load(f"{root}/build/o2_a.mp3")
 # (id, Quelle, Schnitt-Start, Schnitt-Ende, Platz im Video, Text, Sprecher)
 SEG = [
-    ("n1", N, 0.0, 2.95, 0.15, "Ich hab ihn gefunden. Auf der Kamera der Bäckerei.", "ich"),
-    ("n2", N, 3.0, 5.85, 3.5, "Er hat genau das bestellt, was ich immer bestelle.", "ich"),
-    ("n3", N, 5.95, 7.6, 8.1, "Das ist mein Schlüsselanhänger.", "ich"),
-    ("n4", N, 7.62, 11.05, 9.9, "Den hat meine kleine Schwester gemacht. Es gibt ihn nur einmal.", "ich"),
-    ("n5", N, 11.47, 14.2, 15.3, "…und er ist hier. In meiner Tasche.", "ich"),
-    ("o1", O, 0.155, 5.5, 19.9, "Du warst doch gestern schon hier, Junge… nur irgendwie älter.", "oma"),
-    ("n6", N, 14.3, 18.2, 27.4, "„Morgen. 17:04. Brücke. Komm nicht zu früh.“", "ich"),
-    ("n7", N, 18.25, 20.5, 31.5, "Morgen finde ich raus, wer er ist.", "ich"),
+    ("o1", O, 0.155, 5.5, 2.4, "Du warst doch gestern schon hier, Junge… nur irgendwie älter.", "oma"),
+    ("k2", K, 0.075, 3.4, 8.2, "Kann gar nicht sein. Ich war nicht mal in der Stadt.", "ich"),
+    ("n2", N, 3.0, 5.85, 15.0, "Er hat genau das bestellt, was ich immer bestelle.", "ich"),
+    ("n3", N, 5.95, 7.6, 19.0, "Das ist mein Schlüsselanhänger.", "ich"),
+    ("n4", N, 7.62, 11.05, 20.9, "Den hat meine kleine Schwester gemacht. Es gibt ihn nur einmal.", "ich"),
+    ("n5", N, 11.47, 14.2, 26.0, "…und er ist hier. In meiner Tasche.", "ich"),
+    ("o2", O2, 0.155, 4.75, 30.6, "Den hast du mir gestern gegeben… und hast mir gesagt, du holst ihn morgen ab.", "oma"),
+    ("n6", N, 14.3, 18.2, 36.3, "„Morgen. 17:04. Brücke. Komm nicht zu früh.“", "ich"),
+    ("n7", N, 18.25, 20.5, 40.4, "Morgen finde ich raus, wer er ist.", "ich"),
 ]
-ENDE = 34.2; T = round(ENDE + 4.6, 2)
+ENDE = 43.0; T = round(ENDE + 4.6, 2)
 L = int(T * SR) + SR
 voice = np.zeros(L, np.float32); oma = np.zeros(L, np.float32)
 sents = []
@@ -75,6 +76,12 @@ rng = np.random.default_rng(7); br = np.cumsum(rng.standard_normal(len(t))); br 
 amb = br / np.max(np.abs(br)) * 0.25 + 0.04 * np.sin(2 * np.pi * 100 * t) + 0.02 * np.sin(2 * np.pi * 50 * t)
 save(f"{root}/assets/audio/amb.wav", amb / np.max(np.abs(amb)) * 0.4)
 
+# Türglocke
+tb = np.arange(int(2.0 * SR)) / SR; bell = np.zeros_like(tb)
+for d0, f0 in [(0, 1318.5), (0.16, 1046.5)]:
+    m = tb >= d0; tt = tb[m] - d0
+    bell[m] += (np.sin(2 * np.pi * f0 * tt) + 0.5 * np.sin(2 * np.pi * f0 * 2.76 * tt) * np.exp(-tt * 6)) * np.exp(-tt * 3.2) * 0.4
+save(f"{root}/assets/sfx/bell.wav", bell / np.max(np.abs(bell)) * 0.7)
 json.dump({"T": T, "ende": ENDE, "sentences": sents, "lip": lip, "lipStart": 0}, open(f"{root}/build/beats.json", "w"), ensure_ascii=False, indent=1)
 for s in sents: print(s["id"], s["start"], s["end"], s["text"])
 print("T", T)
