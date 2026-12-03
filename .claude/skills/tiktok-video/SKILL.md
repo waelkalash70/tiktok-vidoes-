@@ -245,6 +245,12 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
   Urheberrecht + TikTok-Copyright-Strikes. Verhältnis umdrehen: Inspiration vom Film, Story/Figuren/Bilder 100 % eigen.
 - Ideen-Pool (vorgeschlagen 2026-12-02): „Die 100.000-€-Regel“ (Empfehlung), „23:47“ (Zeitschleife, Konto verdoppelt sich),
   „Level 1“ (Aufgaben-App), „Live“ (beobachtet, Zuschauerzahl), „Die App weiß es“ (Vorhersagen).
+- Ideen-Pool ohne Horror (2026-12-03, vom User für später gemerkt): „Falsche Nummer“ (Comedy/Romance, Fremde hält dich für
+  jemand anderen, Date-Plan), „Der Zettel“ (jeden Morgen Zettel in eigener Handschrift sagt den Tag voraus, Wholesome-Mystery),
+  „Das Fundbüro“ (Nachtschicht, je Teil ein Gegenstand mit Geheimnis + Besitzer mit Gefühlen).
+- AKTUELL: „Der Fremde“ (Idee des Users, Zeitschleife): Fremder wirft Handy in den Fluss → Bus 17:04 verpasst → Spur
+  (Bäckerei-Kamera, Schwester-Schlüsselanhänger doppelt, „nur älter“) → Twist: ich selbst aus der Zukunft (Grund: Opa) →
+  ich muss es meinem jüngeren Ich antun; Ende = Anfang (Loop).
 
 ### 1.7c Zielgruppe junge Leute / „schnell reich“ (User-Wunsch 2026-11-26)
 - User will Geld-Themen mit **viel Dopamin** für junge Zuschauer, die schnell reich werden wollen.
