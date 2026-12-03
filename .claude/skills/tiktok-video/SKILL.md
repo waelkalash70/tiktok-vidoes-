@@ -238,6 +238,19 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
   stand genau in der Blickachse; Handlauf verdeckte die LED). Unbeleuchtete Wagen + MeshBasic-Gesichter = stärkstes Bild.
   Hook-Bild = Perspektive durch den leeren Wagen (nicht seitlich aufs dunkle Fenster – das war fast schwarz).
 
+### 1.7l FIGUREN MIT MIMIK + RUHIGE KAMERA (ab „Der Fremde“ T2, 2026-12-03) – Vorlage `videos/2026-12-08_der-fremde-teil2/tools/scene.tpl.html`
+- **Gesicht:** Kopf-Kugel + Gesichts-Patch = Kugelsegment (`SphereGeometry(r,…, π/2−1.15, 2.3, 0.75, 1.55)`, UV 0..1 über
+  das Segment) mit Canvas-Textur, pro Frame gezeichnet: Augen (Iris/Pupille/Glanz, Blick gx/gy), Lider (Blinzeln aus
+  Zeitliste, squint, wide), Brauen (raise, links/rechts einzeln, `ang` = innen hoch → besorgt), Mund (smile, open),
+  Brille/Wangen optional. 3D-Nase + Ohren davor. Mimik-Keys `[t, hy, hz, hx, gx, gy, lid, squint, wide, brow, browL, browR, ang, smile]`.
+- **Lippensync:** RMS-Hüllkurve der Figuren-Stimme (30 fps, `tools/audio.py`) → `open` des Mundes.
+- **Arme:** 2-Knochen-IK (Schulter → Hand-Ziel, Pole-Vektor), Zylinder zwischen Gelenken; Hände als RoundedBox.
+- **Kamera:** `cam`-Keys `[t, pos xyz, ziel xyz, fov]`, nur 3–4 langsame Fahrten, Mini-Handheld-Rauschen; KEINE Blicksprünge.
+- **Licht-Falle:** Punktlichter in Metern sind schnell überbelichtet (erster Versuch weiß ausgebrannt): Hemi 0,55,
+  Hängelampen 1,8, Exposure 0,95. Erst Kontaktbogen prüfen.
+- **Zweite Stimme:** „Oma's Nähkästchen“ `p2Wol3C7j3rHbfOrbL18` (warme ältere Frau). Kevin bleibt Erzähler.
+- **Handschrift-Font:** Caveat als lokale woff2 + `@font-face` (sonst Lint-Fehler „Font family without @font-face“).
+
 ### 1.7h Film-Inspiration (User-Wunsch 2026-12-02: „berühmte Filme als Inspiration + eigene Magie“)
 - **Erlaubt:** PRINZIP/Grundidee/Spannungsmuster eines Films (Zeitschleife, tödliches Spiel um Geld, 24 h alles
   ausgeben, beobachtet werden, Zukunft vorhersagen) – Tropes gehören niemandem.
@@ -459,6 +472,9 @@ Nach jeder Abgabe 3 Zeilen: **Gut** (behalten) · **Schwach** (nächstes Mal än
 - *Letzte Bahn T1–T3 (2026-12-03):* Gut – 3 Teile aus einem Template, Durchsage-Stimme als zweite Ebene, harte
   Hell/Dunkel-Kontraste (Lichter aus, rote Station). Schwach – Figuren/Arme noch blockhaft, Erzähler sitzt viel.
   Nächstes Mal – mehr Bewegung im Raum (gehen, umdrehen) pro Teil, Figuren mit weicheren Formen.
+- *Der Fremde T2 (2026-12-03):* Gut – Figur mit Mimik + Lippensync, Hinweis-Kette (Bestellung, Anhänger doppelt,
+  „nur älter“), Überwachungskamera als Bild-im-Bild (Fremder nur auf Ebene 1), 4 ruhige Kamerafahrten. Schwach – Körper
+  noch Kapsel-Look, Kassenbon-Untertitel doppelt zum Bild. Nächstes Mal – Körper mit Kleidungsdetails, Hände mit Fingern.
   User-Urteil: zu viele Schnitte/Blickwechsel, Figuren ohne Mimik, zu oft Horror → siehe Feedback 2026-12-03.
 
 ---
