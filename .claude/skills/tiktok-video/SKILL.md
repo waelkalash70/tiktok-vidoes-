@@ -261,6 +261,15 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
 - **Zweite Stimme:** „Oma's Nähkästchen“ `p2Wol3C7j3rHbfOrbL18` (warme ältere Frau). Kevin bleibt Erzähler.
 - **Handschrift-Font:** Caveat als lokale woff2 + `@font-face` (sonst Lint-Fehler „Font family without @font-face“).
 
+- **Teil 1 (2026-12-04, `videos/2026-12-04_der-fremde-teil1/`):** Brücke bei Sonnenuntergang (Himmel-Shader + Fluss + Bus 104,
+  Haltestelle mit „17:04“). Fremder als ganze Figur (Gruppe mit Beinen, Laufen aus Positions-Keys `frb [t,x,z,yaw]`,
+  Arm-Keys im Körper-Raum `frR/frL`). **Übergaben** zwischen Figur und POV-Hand: Handziel per `lerp` zur Welt-Position
+  der Kamera-Hand (`povL.localToWorld`) in einem Zeitfenster `grab/give`, Gegenstand folgt erst der einen, dann der
+  anderen Hand. Wurf = Parabel bis `splashAt` + Ring/Tropfen. Zettel mit Scharnier (`hinge.rotation.x`) klappt auf.
+  Stimme Fremder: „Pascal – Suspenseful“ `e4jpxfwu8ypoY9u2dxBS`, leicht gedämpft (Schal); Schal pulsiert mit der Stimme.
+  Lautheit pro Satz angleichen (geflüsterte v4-Takes sind sonst zu leise). Falle: nahe Häuserzeile verdeckte den
+  ganzen Himmel → Stadt weit weg und flach halten, Himmel muss sichtbar sein.
+
 ### 1.7h Film-Inspiration (User-Wunsch 2026-12-02: „berühmte Filme als Inspiration + eigene Magie“)
 - **Erlaubt:** PRINZIP/Grundidee/Spannungsmuster eines Films (Zeitschleife, tödliches Spiel um Geld, 24 h alles
   ausgeben, beobachtet werden, Zukunft vorhersagen) – Tropes gehören niemandem.
