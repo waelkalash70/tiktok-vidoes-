@@ -270,6 +270,12 @@ Bilder: `referenzen/ref6_bus_storytime_a.jpg`, `…_b.jpg`. 2 Clips à 15 s (Tei
   Lautheit pro Satz angleichen (geflüsterte v4-Takes sind sonst zu leise). Falle: nahe Häuserzeile verdeckte den
   ganzen Himmel → Stadt weit weg und flach halten, Himmel muss sichtbar sein.
 
+- **Auflösung (2026-12-04, `videos/2026-12-04_der-fremde-teil3/`, vom User „Teil 2“ zur Bäckerei-Folge genannt):** gleiche Brücke,
+  Fremder am Geländer, zeigt den Anhänger („In zehn Jahren“), zieht Schal runter (Schal-Keys `scarf [t,y,scale]`) →
+  älteres Ich (Gesicht `old: true`: Augenringe, Fältchen, Bartschatten; Mund+Lippensync erst sichtbar, wenn der Schal
+  unten ist). Speaker-Label wechselt „FREMDER“ → „ICH · 10 JAHRE ÄLTER“. Übergabe: Opas Uhr, stehengeblieben 17:04.
+  Verschwinden: Kamera schaut auf die Uhr nach unten, Figur wird unsichtbar, Kamera hebt sich → leere Brücke.
+
 ### 1.7h Film-Inspiration (User-Wunsch 2026-12-02: „berühmte Filme als Inspiration + eigene Magie“)
 - **Erlaubt:** PRINZIP/Grundidee/Spannungsmuster eines Films (Zeitschleife, tödliches Spiel um Geld, 24 h alles
   ausgeben, beobachtet werden, Zukunft vorhersagen) – Tropes gehören niemandem.
@@ -559,3 +565,4 @@ Nach jeder Abgabe 3 Zeilen: **Gut** (behalten) · **Schwach** (nächstes Mal än
 | 2026-12-03 | „Letzte Bahn“ T1–T3 | „Figuren brauchen mehr Bewegung und Mimik, zu viele Schnitte, jedes Mal Horror – anderes Beispiel“ | (1) Figuren mit Gesicht + Mimik (Augen blinzeln, Brauen, Mund, Kopf/Hände bewegen), sichtbar im Bild statt nur Silhouetten; (2) wenige, langsame Kamerabewegungen – eine durchgehende Einstellung pro Szene, max. 3–4 Blickwechsel pro Video, keine Hin-und-her-Schwenks; (3) Genre wechseln: nicht jedes Mal Horror – auch Drama/Comedy/Romance/Wholesome-Mystery; vor neuem Genre Idee kurz bestätigen lassen |
 | 2026-12-03 | „Der Fremde T2“ v1 | „Fast perfekt“ – Änderung: Junge kommt rein → Frau: „Du warst doch gestern schon hier“ → Junge: „Kann gar nicht sein, ich war nicht mal in der Stadt“ → Frau zeigt Kamera-Video → Hinweise → erst am Ende Zettel: „Den hast du mir gestern gegeben, du holst ihn morgen ab“ | Szenen als DIALOG aufbauen (Figur spricht zuerst, Ich reagiert), nicht als Erzähler-Monolog; Auftritt (reinkommen, Türglocke, Schritte) als Hook; Schlüsselobjekt erst am Ende übergeben. Untertitel nie über Gesichtern → Kameraziel unter das Gesicht (Gesicht im oberen Drittel) |
 | 2026-12-03 | „Der Fremde T2“ v2 | „Gut geworden, Untertitel etwas langweilig – schau, wie populäre TikToks es machen“ | Neuer Standard 1.1b: Wort-für-Wort-Karaoke mit aktivem Wort gelb, Schlüsselwörter rot, Pop-Animation, Sprecher-Label |
+| 2026-12-04 | „Der Fremde“ | „Mach Teil 1 im gleichen Stil“ → nach Lieferung: „Ich meine Teil zwei zu unserem Video davor“ | „Teil N“ meint beim User die NÄCHSTE Folge nach dem zuletzt geposteten Video (Reihenfolge der Veröffentlichung, nicht der Story-Planung). Bei Mehrdeutigkeit kurz nachfragen, bevor ein ganzes Video gebaut wird. Teil 1 (Vorgeschichte) bleibt als Bonus/Rückblende nutzbar |
