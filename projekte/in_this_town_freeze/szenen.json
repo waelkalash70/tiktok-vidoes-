@@ -1,0 +1,16 @@
+[
+ {"bild": "bilder/01_eisplatz.png", "ab": 0.0},
+ {"bild": "bilder/02_schneeflocke.png", "ab": 5.0},
+ {"bild": "bilder/03_miller.png", "ab": 11.0},
+ {"bild": "bilder/04_nachbar.png", "ab": 14.0},
+ {"bild": "bilder/05_luh_calm.png", "ab": 17.9, "y": 0.4},
+ {"bild": "bilder/00_riese_ref.png", "ab": 19.9},
+ {"bild": "bilder/06_sommer.png", "ab": 21.6, "y": 0.6},
+ {"bild": "bilder/00_riese_ref.png", "ab": 26.4, "y": 0.35},
+ {"bild": "bilder/07_blizzard.png", "ab": 29.6},
+ {"bild": "bilder/01_eisplatz.png", "ab": 38.8, "y": 0.65},
+ {"bild": "bilder/08_feuer.png", "ab": 44.0},
+ {"bild": "bilder/08_feuer.png", "ab": 50.7, "x": 0.8, "y": 0.75},
+ {"bild": "bilder/05_luh_calm.png", "ab": 55.3, "y": 0.35},
+ {"bild": "bilder/09_hitze.png", "ab": 57.8}
+]
