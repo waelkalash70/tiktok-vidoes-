@@ -22,3 +22,7 @@
 - Erstellt mit Higgsfield (Monsters-Studio), Modell seedream_5_5
 - Job-ID: `fbae29a9-9d94-4cf5-9c1b-aaf7a11fcb31`
 - Graue Skulptur (Vorstufe): `55bd14f0-8119-4aa3-b45d-bda9e52328d0`
+
+## Videos
+- `videos/luh_calm_fit_v1.mp4` – 8 s Slideshow (Zoom rein → Masken-Nahaufnahme → Zoom raus), Texte: „luh calm fit“ / „0 effort“ / „rate it 1-10“. Ohne Ton: Trend-Sound in der TikTok-App hinzufügen.
+- Neu bauen (eigene Texte): `scripts/luh_calm_slideshow.sh charaktere/riese/riese_v1.png videos/neu.mp4 "Text 1" "Text 2" "Text 3"`
