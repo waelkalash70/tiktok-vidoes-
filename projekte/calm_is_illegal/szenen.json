@@ -1,0 +1,19 @@
+[
+ {"bild": "bilder/01_alarm.png", "ab": 0.0},
+ {"bild": "bilder/02_henderson.png", "ab": 8.2},
+ {"bild": "bilder/03_stresspolizei.png", "ab": 14.0},
+ {"bild": "bilder/04_weisser_wald.png", "ab": 20.1},
+ {"bild": "bilder/04_weisser_wald.png", "ab": 27.0, "x": 0.45, "y": 0.3},
+ {"bild": "bilder/05_oma_geht.png", "ab": 33.5},
+ {"bild": "bilder/06_taschenlampe.png", "ab": 39.7},
+ {"bild": "bilder/07_riese_wald.png", "ab": 49.0},
+ {"bild": "bilder/07_riese_wald.png", "ab": 59.2, "x": 0.5, "y": 0.4},
+ {"bild": "bilder/08_feuer_oma.png", "ab": 60.8},
+ {"bild": "bilder/09_oma_zeitung.png", "ab": 72.0},
+ {"bild": "bilder/10_fabrik.png", "ab": 82.9},
+ {"bild": "bilder/11_riese_stadt.png", "ab": 91.5},
+ {"bild": "bilder/11_riese_stadt.png", "ab": 97.5, "y": 0.6},
+ {"bild": "bilder/12_buergermeister.png", "ab": 104.6},
+ {"bild": "bilder/13_fellmaentel.png", "ab": 110.2},
+ {"bild": "bilder/14_spiegel.png", "ab": 116.3}
+]
